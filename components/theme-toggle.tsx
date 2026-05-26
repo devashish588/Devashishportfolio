@@ -1,8 +1,9 @@
 "use client"
 
-import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
+import { Sun, Moon } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
 
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -12,25 +13,39 @@ export default function ThemeToggle() {
     setMounted(true)
   }, [])
 
-  if (!mounted) {
-    return null
-  }
+  if (!mounted) return null
 
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark")
-  }
+  const isDark = theme === "dark"
 
   return (
     <button
-      onClick={toggleTheme}
-      className="fixed top-6 right-6 z-40 p-3 bg-card/80 backdrop-blur-md rounded-2xl border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group focus:outline-none focus:ring-2 focus:ring-aura-indigo focus:ring-offset-2 focus:ring-offset-background"
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="relative p-2 rounded-xl border border-border/50 hover:border-indigo-300 dark:hover:border-indigo-500/40 bg-white/50 dark:bg-white/5 backdrop-blur-sm transition-all duration-300 hover:shadow-md"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-primary group-hover:text-primary/80 transition-colors" aria-hidden="true" />
-      ) : (
-        <Moon className="w-5 h-5 text-primary group-hover:text-primary/80 transition-colors" aria-hidden="true" />
-      )}
+      <AnimatePresence mode="wait">
+        {isDark ? (
+          <motion.div
+            key="sun"
+            initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+            animate={{ rotate: 0, opacity: 1, scale: 1 }}
+            exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+            transition={{ duration: 0.25 }}
+          >
+            <Sun size={16} className="text-amber-400" />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="moon"
+            initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
+            animate={{ rotate: 0, opacity: 1, scale: 1 }}
+            exit={{ rotate: -90, opacity: 0, scale: 0.5 }}
+            transition={{ duration: 0.25 }}
+          >
+            <Moon size={16} className="text-indigo-600" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </button>
   )
 }

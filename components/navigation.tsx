@@ -1,8 +1,10 @@
 "use client"
 
 import type React from "react"
-
 import { useEffect, useState } from "react"
+import { Menu, X } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
+import ThemeToggle from "@/components/theme-toggle"
 
 interface NavigationProps {
   currentSection: string
@@ -10,13 +12,16 @@ interface NavigationProps {
 }
 
 export default function Navigation({ currentSection, setCurrentSection }: NavigationProps) {
-  const [isKeyboardUser, setIsKeyboardUser] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
 
   const navItems = [
     { id: "home", label: "Home" },
     { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
+    { id: "experience", label: "Experience" },
+    { id: "skills", label: "Stack" },
     { id: "projects", label: "Projects" },
+    { id: "resume", label: "Resume" },
     { id: "contact", label: "Contact" },
   ]
 
@@ -25,31 +30,21 @@ export default function Navigation({ currentSection, setCurrentSection }: Naviga
     if (element) {
       setCurrentSection(sectionId)
       element.scrollIntoView({ behavior: "smooth" })
-      // Focus management for accessibility
       element.focus()
+      setIsMobileOpen(false)
     }
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent, sectionId: string) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault()
-      scrollToSection(sectionId)
-    }
-  }
-
+  // Scroll detection for background opacity
   useEffect(() => {
-    const handleKeyDown = () => setIsKeyboardUser(true)
-    const handleMouseDown = () => setIsKeyboardUser(false)
-
-    document.addEventListener("keydown", handleKeyDown)
-    document.addEventListener("mousedown", handleMouseDown)
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown)
-      document.removeEventListener("mousedown", handleMouseDown)
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
     }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // Active section detection
   useEffect(() => {
     const handleScroll = () => {
       const sections = navItems.map((item) => document.getElementById(item.id))
@@ -68,34 +63,135 @@ export default function Navigation({ currentSection, setCurrentSection }: Naviga
     return () => window.removeEventListener("scroll", handleScroll)
   }, [setCurrentSection])
 
+  // Close mobile menu on escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileOpen(false)
+    }
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [])
+
   return (
-    <nav className="fixed top-6 left-1/2 transform -translate-x-1/2 z-40" aria-label="Main navigation">
-      <div className="flex space-x-1 bg-background/80 backdrop-blur-md rounded-2xl px-4 py-2 border border-border/30 shadow-lg">
-        {navItems.map((item) => (
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          isScrolled
+            ? "bg-background/80 backdrop-blur-xl border-b border-border/10 shadow-sm"
+            : "bg-transparent"
+        }`}
+        aria-label="Main navigation"
+      >
+        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          {/* Logo */}
           <button
-            key={item.id}
-            onClick={() => scrollToSection(item.id)}
-            onKeyDown={(e) => handleKeyDown(e, item.id)}
-            className={`relative px-4 py-2 rounded-xl text-sm font-medium font-outfit transition-all duration-300 ${
-              currentSection === item.id ? "text-white" : "text-muted-foreground hover:text-foreground"
-            } ${
-              isKeyboardUser
-                ? "focus:outline-none focus:ring-2 focus:ring-aura-indigo focus:ring-offset-2 focus:ring-offset-background"
-                : "focus:outline-none"
-            }`}
-            aria-current={currentSection === item.id ? "page" : undefined}
-            aria-label={`Navigate to ${item.label} section`}
+            onClick={() => scrollToSection("home")}
+            className="text-lg font-black font-outfit gradient-text-primary hover:opacity-80 transition-opacity"
+            aria-label="Go to home"
           >
-            {currentSection === item.id && (
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-aura-indigo to-dill-green rounded-xl"
-                aria-hidden="true"
-              />
-            )}
-            <span className="relative z-10">{item.label}</span>
+            DB
           </button>
-        ))}
-      </div>
-    </nav>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`relative px-3 py-1.5 rounded-lg text-sm font-medium font-outfit transition-all duration-300 ${
+                  currentSection === item.id
+                    ? "text-aura-indigo"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+                aria-current={currentSection === item.id ? "page" : undefined}
+              >
+                {item.label}
+                {currentSection === item.id && (
+                  <motion.div
+                    layoutId="activeSection"
+                    className="absolute bottom-0 left-3 right-3 h-0.5 bg-gradient-to-r from-aura-indigo to-dill-green rounded-full"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Right side: Theme Toggle + Mobile Menu */}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className="md:hidden p-2 rounded-lg border border-border/30 hover:border-aura-indigo/30 transition-colors"
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              aria-label={isMobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileOpen}
+            >
+              {isMobileOpen ? (
+                <X size={18} className="text-foreground" />
+              ) : (
+                <Menu size={18} className="text-foreground" />
+              )}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 md:hidden"
+          >
+            {/* Backdrop */}
+            <div
+              className="absolute inset-0 bg-background/90 backdrop-blur-xl"
+              onClick={() => setIsMobileOpen(false)}
+            />
+
+            {/* Menu Content */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="absolute right-0 top-0 bottom-0 w-64 bg-card/95 backdrop-blur-xl border-l border-border/20 p-6 pt-16"
+            >
+              <button
+                className="absolute top-4 right-4 p-2 rounded-lg border border-border/30"
+                onClick={() => setIsMobileOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={16} className="text-foreground" />
+              </button>
+
+              <div className="space-y-1">
+                {navItems.map((item, index) => (
+                  <motion.button
+                    key={item.id}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05, duration: 0.3 }}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`w-full text-left px-4 py-3 rounded-xl text-sm font-outfit font-medium transition-all duration-300 ${
+                      currentSection === item.id
+                        ? "text-aura-indigo bg-aura-indigo/10"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/20"
+                    }`}
+                  >
+                    {item.label}
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }

@@ -1,20 +1,22 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Outfit, JetBrains_Mono } from "next/font/google"
+import { Space_Grotesk, Open_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import SkipLink from "@/components/accessibility/skip-link"
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-space-grotesk",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 })
 
-const outfit = Outfit({
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-open-sans",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800"],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -24,16 +26,15 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Devashish Bose - Data Science & IoT Portfolio",
+  title: "Devashish Bose — AI Engineer & Full Stack Developer",
   description:
-    "Data Science and IoT enthusiast with expertise in machine learning, big data, and microcontroller programming. B.Tech student at MITS, RGPV Gwalior specializing in converting raw data into actionable insights.",
-  keywords: "Data Science, IoT, Machine Learning, Python, Arduino, Hadoop, Power BI, Devashish Bose, MITS Gwalior",
+    "AI Engineer and Full Stack Developer building production-ready GenAI systems, RAG pipelines, scalable backends, and modern web applications. Experienced in RLHF, SFT, LangChain, React, Next.js, FastAPI, and PostgreSQL.",
+  keywords: "AI Engineer, Full Stack Developer, GenAI, RAG, LLM, RLHF, React, Next.js, FastAPI, LangChain, Python, Devashish Bose",
   authors: [{ name: "Devashish Bose" }],
-  viewport: "width=device-width, initial-scale=1",
   openGraph: {
-    title: "Devashish Bose - Data Science & IoT Portfolio",
+    title: "Devashish Bose — AI Engineer & Full Stack Developer",
     description:
-      "Data Science and IoT enthusiast with expertise in machine learning, big data, and microcontroller programming.",
+      "Building production-ready GenAI systems, RAG pipelines, scalable backends, and modern web applications.",
     type: "website",
     locale: "en_US",
   },
@@ -41,7 +42,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-    generator: 'v0.dev'
 }
 
 export default function RootLayout({
@@ -52,12 +52,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${openSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-inter antialiased">
+      <body className="antialiased">
         <SkipLink />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
         </ThemeProvider>
       </body>

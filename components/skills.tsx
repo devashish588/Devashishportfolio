@@ -1,167 +1,331 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import Typewriter from "./typewriter"
+import { useRef } from "react"
+import {
+  Brain,
+  Layout,
+  Server,
+  Database,
+  BarChart3,
+  PieChart,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react"
+import { motion, useInView } from "framer-motion"
 
-export default function Skills() {
-  const [showCategories, setShowCategories] = useState(false)
-  const [showCompetencies, setShowCompetencies] = useState(false)
-  const [showCertifications, setShowCertifications] = useState(false)
+// ============================================================
+// DATA
+// ============================================================
 
-  const skillCategories = [
-    {
-      title: "Programming Languages",
-      skills: ["Python", "C++", "R", "SQL", "HTML", "CSS", "JavaScript"],
-      icon: "💻",
-      color: "aura-indigo",
-    },
-    {
-      title: "Data & Analytics",
-      skills: ["Pandas", "Scikit-learn", "Power BI", "Tableau", "Excel", "Hive", "Hadoop", "MapReduce"],
-      icon: "📊",
-      color: "dill-green",
-    },
-    {
-      title: "Hardware & IoT",
-      skills: ["Arduino", "Raspberry Pi", "ESP32/8266", "Sensors", "Actuators", "Circuit Design"],
-      icon: "🔧",
-      color: "butter-yellow",
-    },
-    {
-      title: "Tools & Platforms",
-      skills: ["MySQL", "Git", "Jupyter Notebooks", "PHP", "Node.js"],
-      icon: "⚙️",
-      color: "cherry-red",
-    },
-  ]
+interface StackCategory {
+  title: string
+  icon: LucideIcon
+  skills: string[]
+  gradient: string
+  iconColor: string
+  bgColor: string
+  borderColor: string
+}
 
-  const certifications = [
-    { name: "Introduction to SQL", org: "Simplilearn", date: "Mar 2025" },
-    { name: "R Programming", org: "Simplilearn", date: "Jan 2025" },
-    { name: "Power BI Virtual Internship", org: "PwC Forage", date: "Jul 2024" },
-    { name: "Python Basics", org: "Infosys Springboard", date: "Mar 2023" },
-  ]
+const categories: StackCategory[] = [
+  {
+    title: "AI & LLM Engineering",
+    icon: Brain,
+    skills: ["Python", "LangChain", "HuggingFace", "RLHF", "SFT", "RAG", "Vector DBs"],
+    gradient: "from-violet-500 to-purple-500",
+    iconColor: "text-violet-600",
+    bgColor: "bg-violet-50",
+    borderColor: "border-violet-200",
+  },
+  {
+    title: "Frontend Engineering",
+    icon: Layout,
+    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    gradient: "from-blue-500 to-cyan-500",
+    iconColor: "text-blue-600",
+    bgColor: "bg-blue-50",
+    borderColor: "border-blue-200",
+  },
+  {
+    title: "Backend Systems",
+    icon: Server,
+    skills: ["FastAPI", "Node.js", "Flask", "REST APIs"],
+    gradient: "from-emerald-500 to-green-500",
+    iconColor: "text-emerald-600",
+    bgColor: "bg-emerald-50",
+    borderColor: "border-emerald-200",
+  },
+  {
+    title: "Databases",
+    icon: Database,
+    skills: ["PostgreSQL", "MongoDB", "ChromaDB", "MySQL"],
+    gradient: "from-amber-500 to-orange-500",
+    iconColor: "text-amber-600",
+    bgColor: "bg-amber-50",
+    borderColor: "border-amber-200",
+  },
+  {
+    title: "Data Engineering",
+    icon: BarChart3,
+    skills: ["Pandas", "Scikit-Learn", "Hadoop", "Hive", "MapReduce"],
+    gradient: "from-rose-500 to-pink-500",
+    iconColor: "text-rose-600",
+    bgColor: "bg-rose-50",
+    borderColor: "border-rose-200",
+  },
+  {
+    title: "Visualization",
+    icon: PieChart,
+    skills: ["Power BI", "Tableau", "Streamlit", "Matplotlib"],
+    gradient: "from-teal-500 to-cyan-500",
+    iconColor: "text-teal-600",
+    bgColor: "bg-teal-50",
+    borderColor: "border-teal-200",
+  },
+  {
+    title: "Deployment & Tools",
+    icon: Wrench,
+    skills: ["Docker", "Git", "Jupyter", "VS Code"],
+    gradient: "from-indigo-500 to-blue-500",
+    iconColor: "text-indigo-600",
+    bgColor: "bg-indigo-50",
+    borderColor: "border-indigo-200",
+  },
+]
 
-  const coreCompetencies = [
-    "Data Cleaning & Preprocessing",
-    "Machine Learning Algorithms",
-    "Statistical Analysis",
-    "Dashboarding & Visualization",
-    "SQL & Database Management",
-    "A/B Testing & Inference",
-    "Microcontroller Programming",
-    "Critical Thinking",
-  ]
+// All skills for the marquee ticker
+const allSkills = [
+  "Python", "FastAPI", "LangChain", "HuggingFace", "React", "Next.js",
+  "Node.js", "PostgreSQL", "MongoDB", "ChromaDB", "Docker", "Tailwind CSS",
+  "Framer Motion", "Streamlit", "Flask", "Pandas", "Power BI", "RLHF",
+  "SFT", "RAG", "Vector DBs", "REST APIs", "Scikit-Learn", "Git",
+]
+
+const certifications = [
+  { name: "Introduction to SQL", org: "Simplilearn", date: "Mar 2025" },
+  { name: "R Programming", org: "Simplilearn", date: "Jan 2025" },
+  { name: "Power BI Virtual Internship", org: "PwC Forage", date: "Jul 2024" },
+  { name: "Python Basics", org: "Infosys Springboard", date: "Mar 2023" },
+]
+
+const coreCompetencies = [
+  "Data Cleaning & Preprocessing",
+  "Machine Learning Algorithms",
+  "Statistical Analysis",
+  "Dashboarding & Visualization",
+  "SQL & Database Management",
+  "A/B Testing & Inference",
+  "Microcontroller Programming",
+  "Critical Thinking",
+]
+
+// ============================================================
+// ANIMATION VARIANTS
+// ============================================================
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  },
+}
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.06 },
+  },
+}
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
+  },
+}
+
+// ============================================================
+// CATEGORY CARD
+// ============================================================
+
+function CategoryCard({ category, index }: { category: StackCategory; index: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const isInView = useInView(ref, { once: true, margin: "-60px" })
 
   return (
-    <section id="skills" className="min-h-screen py-20 px-6">
-      <div className="max-w-7xl mx-auto">
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="group professional-card p-6 rounded-2xl hover:border-aura-indigo/30 transition-all duration-500"
+    >
+      {/* Header */}
+      <div className="flex items-center gap-3 mb-5">
+        <div className={`w-10 h-10 rounded-xl ${category.bgColor} border ${category.borderColor} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+          <category.icon className={`w-5 h-5 ${category.iconColor}`} />
+        </div>
+        <h3 className="text-base font-bold font-outfit text-foreground group-hover:text-aura-indigo transition-colors duration-300">
+          {category.title}
+        </h3>
+      </div>
+
+      {/* Skills */}
+      <div className="flex flex-wrap gap-2">
+        {category.skills.map((skill) => (
+          <span
+            key={skill}
+            className={`px-3 py-1.5 text-xs font-medium font-outfit rounded-lg ${category.bgColor} ${category.iconColor} border ${category.borderColor} hover:scale-105 transition-transform duration-200`}
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  )
+}
+
+// ============================================================
+// MARQUEE TICKER
+// ============================================================
+
+function SkillsMarquee() {
+  return (
+    <div className="relative overflow-hidden py-6 mb-12">
+      {/* Fade edges */}
+      <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-background to-transparent" />
+      <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-background to-transparent" />
+
+      {/* Marquee track */}
+      <div className="flex animate-marquee whitespace-nowrap">
+        {/* Duplicate for seamless loop */}
+        {[...allSkills, ...allSkills].map((skill, i) => (
+          <span
+            key={`${skill}-${i}`}
+            className="inline-flex items-center mx-3 px-4 py-2 rounded-full bg-muted/20 border border-border/30 text-sm font-medium font-outfit text-muted-foreground hover:text-foreground hover:border-aura-indigo/30 transition-all duration-300"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-aura-indigo to-dill-green mr-2" />
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ============================================================
+// MAIN COMPONENT
+// ============================================================
+
+export default function Skills() {
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
+
+  return (
+    <section id="skills" className="min-h-screen py-24 px-6" aria-labelledby="skills-heading">
+      <div className="max-w-7xl mx-auto" ref={sectionRef}>
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-12"
         >
-          <h2 className="text-5xl md:text-7xl font-black font-outfit gradient-text-primary mb-6 tracking-tight">
-            <Typewriter
-              text="Technical Skills"
-              delay={200}
-              speed={80}
-              onComplete={() => setShowCategories(true)}
-              cursor={false}
-            />
+          <span className="section-number block mb-4">03 / Technical Expertise</span>
+          <h2
+            id="skills-heading"
+            className="text-4xl md:text-6xl lg:text-7xl font-black font-outfit gradient-text-primary mb-6 tracking-tight"
+          >
+            Engineering Stack
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-aura-indigo to-dill-green mx-auto rounded-full" />
+          <p className="text-lg text-muted-foreground font-inter max-w-2xl leading-relaxed">
+            A diverse toolkit spanning AI/ML, full-stack development, data
+            engineering, and DevOps — built through production projects and
+            real-world problem solving.
+          </p>
         </motion.div>
 
-        {/* Skills Categories */}
-        {showCategories && (
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mb-16">
-            {skillCategories.map((category, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`group professional-card p-8 rounded-3xl hover:border-${category.color}/50 transition-all duration-300 hover:scale-105`}
-              >
-                <div className="text-4xl mb-4">{category.icon}</div>
-                <h3
-                  className={`text-xl font-bold font-outfit text-${category.color} mb-6 group-hover:text-${category.color}/80 transition-colors`}
-                >
-                  <Typewriter text={category.title} delay={500 + index * 200} speed={50} cursor={false} />
-                </h3>
-                <div className="space-y-3">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex} className="flex items-center space-x-3">
-                      <div className={`w-2 h-2 bg-${category.color} rounded-full`} />
-                      <span className="text-muted-foreground font-inter text-sm">{skill}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        )}
+        {/* Skills Marquee */}
+        <SkillsMarquee />
+
+        {/* Category Grid */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mb-16"
+        >
+          {categories.map((category, index) => (
+            <CategoryCard key={category.title} category={category} index={index} />
+          ))}
+        </motion.div>
 
         {/* Core Competencies */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           className="mb-16"
-          onViewportEnter={() => setShowCompetencies(true)}
         >
-          <h3 className="text-3xl font-bold font-outfit text-aura-indigo mb-8 text-center">
-            {showCompetencies && <Typewriter text="Core Competencies" delay={300} speed={70} cursor={false} />}
+          <h3 className="text-sm font-semibold font-outfit text-muted-foreground uppercase tracking-wider mb-6">
+            Core Competencies
           </h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="flex flex-wrap gap-3"
+          >
             {coreCompetencies.map((competency, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                viewport={{ once: true }}
-                className="gradient-bg-primary p-4 rounded-xl border border-aura-indigo/20 text-center hover:border-aura-indigo/40 transition-all duration-300"
+              <motion.span
+                key={competency}
+                variants={scaleIn}
+                className="px-4 py-2 rounded-xl bg-muted/20 border border-border/30 text-sm font-medium font-inter text-foreground/80 hover:border-aura-indigo/30 hover:text-aura-indigo transition-all duration-300"
               >
-                <span className="text-foreground font-inter font-medium text-sm">{competency}</span>
-              </motion.div>
+                {competency}
+              </motion.span>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Certifications */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="professional-card p-10 rounded-3xl"
-          onViewportEnter={() => setShowCertifications(true)}
         >
-          <h3 className="text-3xl font-bold font-outfit text-aura-indigo mb-8 text-center">
-            {showCertifications && <Typewriter text="Certifications" delay={300} speed={70} cursor={false} />}
+          <h3 className="text-sm font-semibold font-outfit text-muted-foreground uppercase tracking-wider mb-6">
+            Certifications
           </h3>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4">
             {certifications.map((cert, index) => (
               <motion.div
-                key={index}
+                key={cert.name}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ delay: index * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                className="flex items-start space-x-4 p-6 bg-muted/30 rounded-2xl border border-border/50 hover:border-aura-indigo/30 transition-all duration-300"
+                className="flex items-start gap-4 p-5 rounded-xl bg-muted/10 border border-border/30 hover:border-aura-indigo/20 transition-all duration-300"
               >
-                <div className="w-4 h-4 bg-gradient-to-r from-aura-indigo to-dill-green rounded-full mt-1 flex-shrink-0" />
+                <div className="w-3 h-3 rounded-full bg-gradient-to-r from-aura-indigo to-dill-green mt-1 flex-shrink-0" />
                 <div>
-                  <h4 className="text-foreground font-semibold font-outfit">{cert.name}</h4>
-                  <p className="text-aura-indigo text-sm font-medium">{cert.org}</p>
-                  <p className="text-muted-foreground text-xs font-jetbrains-mono">{cert.date}</p>
+                  <h4 className="text-foreground font-semibold font-outfit text-sm">
+                    {cert.name}
+                  </h4>
+                  <p className="text-aura-indigo text-xs font-medium mt-0.5">
+                    {cert.org}
+                  </p>
+                  <p className="text-muted-foreground text-xs font-jetbrains-mono mt-0.5">
+                    {cert.date}
+                  </p>
                 </div>
               </motion.div>
             ))}

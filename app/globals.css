@@ -11,11 +11,15 @@ html {
 }
 
 body {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-open-sans), system-ui, sans-serif;
 }
 
 .font-outfit {
-  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-open-sans), system-ui, sans-serif;
 }
 
 .font-jetbrains-mono {
@@ -24,64 +28,62 @@ body {
 
 @layer base {
   :root {
-    /* Light theme with new color palette */
-    --background: 240 13% 95%; /* Alpine Oat inspired */
-    --foreground: 0 0% 15%;
-    --card: 240 13% 98%;
-    --card-foreground: 0 0% 15%;
-    --popover: 240 13% 98%;
-    --popover-foreground: 0 0% 15%;
-    --primary: 248 39% 39%; /* Aura Indigo */
-    --primary-foreground: 240 13% 95%;
-    --secondary: 82 25% 35%; /* Dill Green */
-    --secondary-foreground: 240 13% 95%;
-    --accent: 45 93% 66%; /* Butter Yellow */
-    --accent-foreground: 0 0% 15%;
-    --muted: 240 13% 90%;
-    --muted-foreground: 0 0% 45%;
-    --destructive: 0 65% 45%; /* Cherry Red */
-    --destructive-foreground: 240 13% 95%;
-    --border: 240 13% 85%;
-    --input: 240 13% 85%;
-    --ring: 248 39% 39%;
+    /* Premium Light Theme — Bright, vibrant, modern */
+    --background: 225 25% 97.5%;
+    --foreground: 224 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 47% 11%;
+    --primary: 248 58% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 60% 42%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 38 95% 60%;
+    --accent-foreground: 224 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 248 58% 55%;
     --radius: 0.75rem;
 
-    /* Custom color variables */
-    --cherry-red: 0 65% 45%;
-    --butter-yellow: 45 93% 66%;
-    --aura-indigo: 248 39% 39%;
-    --dill-green: 82 25% 35%;
-    --alpine-oat: 240 13% 95%;
+    --cherry-red: 0 84% 60%;
+    --butter-yellow: 38 95% 60%;
+    --aura-indigo: 248 58% 55%;
+    --dill-green: 160 60% 42%;
+    --alpine-oat: 220 14% 96%;
   }
 
   .dark {
-    /* Dark theme with new color palette */
-    --background: 0 0% 8%;
-    --foreground: 240 13% 95%;
-    --card: 0 0% 10%;
-    --card-foreground: 240 13% 95%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 240 13% 95%;
-    --primary: 248 55% 65%; /* Lighter Aura Indigo for dark mode */
-    --primary-foreground: 0 0% 8%;
-    --secondary: 82 35% 45%; /* Lighter Dill Green for dark mode */
-    --secondary-foreground: 0 0% 8%;
-    --accent: 45 93% 76%; /* Lighter Butter Yellow for dark mode */
-    --accent-foreground: 0 0% 8%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 240 13% 65%;
-    --destructive: 0 75% 55%; /* Lighter Cherry Red for dark mode */
-    --destructive-foreground: 240 13% 95%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 248 55% 65%;
+    /* Sleek high-contrast dark theme */
+    --background: 224 47% 5%;
+    --foreground: 0 0% 96%;
+    --card: 224 40% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 224 40% 7%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 248 60% 65%;
+    --primary-foreground: 224 47% 5%;
+    --secondary: 160 55% 50%;
+    --secondary-foreground: 224 47% 5%;
+    --accent: 38 90% 68%;
+    --accent-foreground: 224 47% 5%;
+    --muted: 224 20% 12%;
+    --muted-foreground: 220 10% 60%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 224 15% 16%;
+    --input: 224 15% 16%;
+    --ring: 248 60% 65%;
 
-    /* Custom color variables for dark mode */
     --cherry-red: 0 75% 55%;
-    --butter-yellow: 45 93% 76%;
-    --aura-indigo: 248 55% 65%;
-    --dill-green: 82 35% 45%;
-    --alpine-oat: 240 13% 85%;
+    --butter-yellow: 38 90% 68%;
+    --aura-indigo: 248 60% 65%;
+    --dill-green: 160 55% 50%;
+    --alpine-oat: 220 10% 60%;
   }
 }
 
@@ -350,7 +352,7 @@ textarea:focus {
 }
 
 .gradient-text-primary {
-  background: linear-gradient(135deg, hsl(var(--aura-indigo)), hsl(var(--dill-green)));
+  background: linear-gradient(135deg, hsl(248 65% 52%), hsl(280 55% 50%), hsl(200 70% 48%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -372,16 +374,14 @@ textarea:focus {
 
 /* Professional card styling - minimalist */
 .professional-card {
-  background: hsl(var(--card) / 0.4);
-  backdrop-filter: blur(6px);
-  border: 1px solid hsl(var(--border) / 0.3);
-  box-shadow: 0 4px 16px hsl(var(--foreground) / 0.05);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
 }
 
 .professional-card:hover {
-  background: hsl(var(--card) / 0.6);
-  border-color: hsl(var(--aura-indigo) / 0.3);
-  box-shadow: 0 6px 20px hsl(var(--foreground) / 0.08);
+  border-color: hsl(var(--aura-indigo) / 0.25);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
 }
 
 /* Responsive typography */
@@ -423,4 +423,206 @@ textarea:focus {
   background: linear-gradient(90deg, transparent, hsl(var(--aura-indigo) / 0.1), transparent);
   background-size: 200px 100%;
   animation: shimmer 1.5s infinite;
+}
+
+/* ===== PREMIUM SECTION UTILITIES ===== */
+
+/* Marquee animation for skills ticker */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Glow pulse for spotlight cards */
+@keyframes glow-border {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(248 55% 65% / 0.15), 0 0 60px hsl(248 55% 65% / 0.05);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(200 90% 50% / 0.2), 0 0 80px hsl(200 90% 50% / 0.08);
+  }
+}
+
+.animate-glow-border {
+  animation: glow-border 3s ease-in-out infinite;
+}
+
+/* Dot grid background */
+.dot-grid-bg {
+  background-image: radial-gradient(circle, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Gradient border wrapper */
+.gradient-border {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(135deg, hsl(248 55% 65% / 0.5), hsl(200 90% 50% / 0.5), hsl(280 70% 60% / 0.5));
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.gradient-border > * {
+  border-radius: calc(1.5rem - 1px);
+}
+
+/* Spotlight hover effect for cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    hsl(var(--aura-indigo) / 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Premium stat card */
+.stat-card {
+  background: hsl(var(--card) / 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsl(var(--aura-indigo) / 0.03), transparent);
+  pointer-events: none;
+}
+
+/* Section number styling */
+.section-number {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Roadmap connector */
+.roadmap-line {
+  position: relative;
+}
+
+.roadmap-line::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 2rem;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, hsl(var(--aura-indigo) / 0.3), transparent);
+}
+
+/* Status pulse dot */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* ===== MESH GRADIENT BACKGROUND ===== */
+.mesh-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 20%, hsla(248, 70%, 85%, 0.25) 0, transparent 50%),
+    radial-gradient(ellipse at 80% 15%, hsla(200, 75%, 85%, 0.2) 0, transparent 50%),
+    radial-gradient(ellipse at 55% 75%, hsla(320, 60%, 90%, 0.18) 0, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, hsla(160, 65%, 85%, 0.12) 0, transparent 50%),
+    radial-gradient(ellipse at 90% 70%, hsla(38, 80%, 90%, 0.1) 0, transparent 50%);
+}
+
+.dark .mesh-gradient {
+  background:
+    radial-gradient(ellipse at 20% 20%, hsla(248, 70%, 30%, 0.2) 0, transparent 50%),
+    radial-gradient(ellipse at 80% 15%, hsla(200, 75%, 30%, 0.15) 0, transparent 50%),
+    radial-gradient(ellipse at 55% 75%, hsla(320, 60%, 25%, 0.12) 0, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, hsla(160, 65%, 25%, 0.1) 0, transparent 50%),
+    radial-gradient(ellipse at 90% 70%, hsla(38, 80%, 30%, 0.08) 0, transparent 50%);
+}
+
+/* Geometric grid overlay */
+.geo-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Corner glow orbs */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.corner-glow {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+.corner-glow-tl {
+  top: -100px;
+  left: -100px;
+  width: 350px;
+  height: 350px;
+  background: hsla(248, 70%, 70%, 0.15);
+  animation-delay: 0s;
+}
+
+.dark .corner-glow-tl {
+  background: hsla(248, 70%, 40%, 0.12);
+}
+
+.corner-glow-br {
+  bottom: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: hsla(160, 65%, 70%, 0.12);
+  animation-delay: 4s;
+}
+
+.dark .corner-glow-br {
+  background: hsla(160, 65%, 35%, 0.1);
 }

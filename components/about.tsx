@@ -1,141 +1,241 @@
 "use client"
 
-import { useState } from "react"
+import { useRef } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
-import Typewriter from "./typewriter"
+import { motion, useInView } from "framer-motion"
+import { Brain, Rocket, Lightbulb, Layers } from "lucide-react"
+
+// ============================================================
+// DATA
+// ============================================================
+
+const highlights = [
+  {
+    icon: Rocket,
+    title: "Engineering Journey",
+    description:
+      "B.Tech IoT → AI Engineer pivot. Transitioned from hardware systems to building production AI pipelines and full-stack applications.",
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+    border: "border-blue-200",
+  },
+  {
+    icon: Brain,
+    title: "AI & LLM Focus",
+    description:
+      "Hands-on with RLHF, SFT, RAG pipelines, and LLM post-training. Building systems that make AI useful in production.",
+    color: "text-violet-600",
+    bg: "bg-violet-50",
+    border: "border-violet-200",
+  },
+  {
+    icon: Lightbulb,
+    title: "Product Mindset",
+    description:
+      "Building real products, not just projects. Every system designed with user experience, scalability, and business impact in mind.",
+    color: "text-amber-600",
+    bg: "bg-amber-50",
+    border: "border-amber-200",
+  },
+  {
+    icon: Layers,
+    title: "System Design",
+    description:
+      "Scalable backends, data pipelines, and modular architectures. Thinking in systems, not scripts.",
+    color: "text-emerald-600",
+    bg: "bg-emerald-50",
+    border: "border-emerald-200",
+  },
+]
+
+// ============================================================
+// COMPONENT
+// ============================================================
 
 export default function About() {
-  const [showContent, setShowContent] = useState(false)
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
   return (
-    <section id="about" className="min-h-screen py-20 px-6" aria-labelledby="about-heading">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="about"
+      className="min-h-screen py-24 px-6"
+      aria-labelledby="about-heading"
+    >
+      <div className="max-w-7xl mx-auto" ref={sectionRef}>
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="mb-16"
         >
+          <span className="section-number block mb-4">01 / About</span>
           <h2
             id="about-heading"
-            className="text-5xl md:text-7xl font-black font-outfit gradient-text-primary mb-6 tracking-tight"
+            className="text-4xl md:text-6xl lg:text-7xl font-black font-outfit gradient-text-primary mb-6 tracking-tight"
           >
-            <Typewriter
-              text="About Me"
-              delay={200}
-              speed={100}
-              onComplete={() => setShowContent(true)}
-              cursor={false}
-            />
+            About Me
           </h2>
-          <div
-            className="w-24 h-1 bg-gradient-to-r from-aura-indigo to-dill-green mx-auto rounded-full"
-            aria-hidden="true"
-          />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        {/* Content Grid: Photo + Text */}
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start mb-20">
+          {/* Photo */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="space-y-8 order-2 lg:order-1"
+            initial={{ opacity: 0, x: -40 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="lg:col-span-2"
           >
             <div className="relative group">
               <div
-                className="absolute inset-0 bg-gradient-to-r from-aura-indigo via-dill-green to-butter-yellow rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-300"
+                className="absolute inset-0 bg-gradient-to-r from-aura-indigo via-dill-green to-butter-yellow rounded-2xl blur-xl opacity-15 group-hover:opacity-25 transition-opacity duration-500"
                 aria-hidden="true"
               />
               <Image
                 src="/images/devashish-profile.jpg"
-                alt="Devashish Bose - Professional portrait wearing a light beige blazer with dark shirt and red pocket square, standing confidently in front of ornate wooden carved backdrop. Data Science and IoT student at MITS, RGPV Gwalior."
+                alt="Devashish Bose — AI Engineer and Full Stack Developer"
                 width={400}
                 height={400}
-                className="relative z-10 rounded-3xl border-4 border-aura-indigo/30 object-cover w-full max-w-md mx-auto shadow-2xl"
+                className="relative z-10 rounded-2xl border border-border/30 object-cover w-full shadow-2xl"
                 priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 40vw, 400px"
               />
             </div>
           </motion.div>
 
+          {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="space-y-8 order-1 lg:order-2"
+            initial={{ opacity: 0, x: 40 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="lg:col-span-3 space-y-6"
           >
-            <div>
-              <h3 className="text-3xl md:text-4xl font-bold font-outfit text-aura-indigo mb-4 tracking-wide">
-                {showContent && (
-                  <Typewriter text="Data Science & IoT Enthusiast" delay={300} speed={60} cursor={false} />
-                )}
-              </h3>
-              <div
-                className="w-16 h-1 bg-gradient-to-r from-aura-indigo to-dill-green rounded-full mb-6"
-                aria-hidden="true"
-              />
+            <h3 className="text-2xl md:text-3xl font-bold font-outfit text-foreground tracking-tight">
+              AI Engineer & Full Stack Developer
+            </h3>
+
+            <div className="space-y-4 text-muted-foreground font-inter leading-relaxed">
+              <p className="text-base md:text-lg">
+                I&apos;m a B.Tech student in Internet of Things at Madhav Institute
+                of Technology and Science (RGPV, Gwalior), who pivoted from
+                hardware systems into{" "}
+                <span className="text-foreground font-medium">
+                  AI engineering and full-stack development
+                </span>
+                . I build production-grade systems that combine machine learning,
+                modern web technologies, and scalable architectures.
+              </p>
+
+              <p>
+                My work spans{" "}
+                <span className="text-aura-indigo font-medium">
+                  LLM post-training (RLHF, SFT)
+                </span>
+                , RAG pipelines, full-stack platforms, and data analytics systems.
+                I&apos;ve processed 500K+ transactions, built semantic search with
+                sub-200ms latency, and shipped production applications handling
+                real user traffic.
+              </p>
+
+              <p>
+                I approach engineering with a{" "}
+                <span className="text-foreground font-medium">
+                  product mindset
+                </span>{" "}
+                — every system I build is designed for real users, with a focus on
+                scalable architecture, clean code, and measurable impact. Whether
+                it&apos;s a RAG pipeline or a React application, I care about the
+                craft as much as the outcome.
+              </p>
+
+              <p>
+                Beyond code, I bring leadership experience as Social Media Head
+                of the Science Club at MITS, and discipline from competitive
+                football — traits that shape how I collaborate, ship, and iterate
+                on products.
+              </p>
             </div>
 
-            {showContent && (
-              <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
-                <p className="text-lg md:text-xl">
-                  <Typewriter
-                    text="I am a B.Tech student in Internet of Things (IoT) at Madhav Institute of Technology and Science, RGPV, Gwalior. I am driven by curiosity, adaptability, and a commitment to continuous learning. My approach blends analytical thinking with creativity, enabling me to approach challenges with clarity and purpose."
-                    delay={800}
-                    speed={25}
-                    cursor={false}
-                  />
-                </p>
+            {/* Contact quick links */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href="mailto:bosedevashish7@gmail.com"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-muted/20 border border-border/30 text-sm font-outfit text-muted-foreground hover:text-aura-indigo hover:border-aura-indigo/30 transition-all duration-300"
+              >
+                bosedevashish7@gmail.com
+              </a>
+              <a
+                href="tel:+91-910264397"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-muted/20 border border-border/30 text-sm font-outfit text-muted-foreground hover:text-aura-indigo hover:border-aura-indigo/30 transition-all duration-300"
+              >
+                +91-910264397
+              </a>
+            </div>
 
-                <p className="text-lg md:text-xl">
-                  <Typewriter
-                    text="I excel in converting raw data into actionable insights through effective visualization and analysis. Skilled in Python, SQL, and microcontroller programming, I'm passionate about solving real-world challenges with data-driven solutions.Beyond academics, I actively contribute to leadership and teamwork. As Social Media Head and former Graphics Designer of the Science Club (MITS), I have played a role in strengthening digital outreach and visual communication for events. Additionally, my experience as a college football team player has shaped my discipline, resilience, and collaborative spirit."
-                    delay={3500}
-                    speed={25}
-                    cursor={false}
-                  />
-                </p>
-
-                <p className="text-lg md:text-xl">
-                  <Typewriter
-                    text="At the core, I aspire to create meaningful impact by combining technology, leadership, and creativity to deliver solutions that matter."
-                    delay={6500}
-                    speed={25}
-                    cursor={false}
-                  />
-                </p>
+            {/* Education & Location — below contact */}
+            <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="p-4 rounded-xl bg-white dark:bg-card border border-border/50 shadow-sm">
+                <span className="text-xs font-outfit font-semibold text-indigo-600 dark:text-indigo-400 block mb-1">
+                  Education
+                </span>
+                <span className="text-sm font-outfit font-bold text-foreground block">
+                  B.Tech in IoT
+                </span>
+                <span className="text-xs text-muted-foreground block">
+                  MITS, RGPV Gwalior
+                </span>
+                <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-1 block">
+                  Last Sem SGPA: 8.4
+                </span>
               </div>
-            )}
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 2 }}
-              viewport={{ once: true }}
-              className="grid sm:grid-cols-2 gap-6 mt-10"
-              role="region"
-              aria-label="Personal information cards"
-            >
-              <div className="professional-card p-6 rounded-2xl hover:border-aura-indigo/50 transition-all duration-300 focus-within:border-aura-indigo/50 focus-within:ring-2 focus-within:ring-aura-indigo/20">
-                <h4 className="text-aura-indigo font-bold font-outfit text-lg mb-3">Education</h4>
-                <p className="text-foreground font-semibold">B.Tech in IoT</p>
-                <p className="text-muted-foreground text-sm">MITS, RGPV Gwalior</p>
-                <p className="text-dill-green font-semibold text-sm">CGPA: 7.3</p>
+              <div className="p-4 rounded-xl bg-white dark:bg-card border border-border/50 shadow-sm">
+                <span className="text-xs font-outfit font-semibold text-emerald-600 dark:text-emerald-400 block mb-1">
+                  Location
+                </span>
+                <span className="text-sm font-outfit font-bold text-foreground block">
+                  Gwalior, India
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Open to remote
+                </span>
               </div>
-
-              <div className="professional-card p-6 rounded-2xl hover:border-dill-green/50 transition-all duration-300 focus-within:border-dill-green/50 focus-within:ring-2 focus-within:ring-dill-green/20">
-                <h4 className="text-dill-green font-bold font-outfit text-lg mb-3">Contact</h4>
-                <p className="text-foreground font-semibold text-sm">+91-910264397</p>
-                <p className="text-muted-foreground text-xs break-all">bosedevashish7@gmail.com</p>
-                <p className="text-butter-yellow font-semibold text-sm">Gwalior, India</p>
-              </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
+
+        {/* Highlight Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
+          {highlights.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              viewport={{ once: true }}
+              className="group p-6 rounded-2xl bg-card/30 border border-border/30 hover:border-aura-indigo/20 transition-all duration-500"
+            >
+              <div
+                className={`w-10 h-10 rounded-xl ${item.bg} border ${item.border} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
+              >
+                <item.icon className={`w-5 h-5 ${item.color}`} />
+              </div>
+              <h4 className="text-base font-bold font-outfit text-foreground mb-2">
+                {item.title}
+              </h4>
+              <p className="text-sm text-muted-foreground font-inter leading-relaxed">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )
