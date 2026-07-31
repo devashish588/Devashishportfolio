@@ -48,14 +48,20 @@ export default function Chatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // Auto-scroll to latest message
-  const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [])
-
-  useEffect(() => {
-    scrollToBottom()
-  }, [messages, scrollToBottom])
+  // Helper to format bold markdown **text** into <strong> tags
+  const renderFormattedContent = (content: string) => {
+    const parts = content.split(/(\*\*.*?\*\*)/g)
+    return parts.map((part, index) => {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        return (
+          <strong key={index} className="font-semibold text-foreground">
+            {part.slice(2, -2)}
+          </strong>
+        )
+      }
+      return part
+    })
+  }
 
   // Focus input when panel opens
   useEffect(() => {
@@ -211,13 +217,13 @@ export default function Chatbot() {
                   {msg.role === "bot" ? (
                     <div className="max-w-[85%]">
                       <div className="text-sm font-inter leading-relaxed whitespace-pre-wrap rounded-xl rounded-tl-sm px-3.5 py-2.5 bg-muted/40 border border-border/30 text-foreground">
-                        {msg.content}
+                        {renderFormattedContent(msg.content)}
                       </div>
                     </div>
                   ) : (
                     <div className="max-w-[85%]">
                       <div className="text-sm font-inter leading-relaxed whitespace-pre-wrap rounded-xl rounded-tr-sm px-3.5 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white">
-                        {msg.content}
+                        {renderFormattedContent(msg.content)}
                       </div>
                     </div>
                   )}
