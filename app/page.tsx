@@ -11,6 +11,7 @@ import Projects from "@/components/projects"
 import ResumeSection from "@/components/resume-section"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
+import Chatbot from "@/components/chatbot"
 import CustomCursor from "@/components/custom-cursor"
 import Navigation from "@/components/navigation"
 import ScrollProgress from "@/components/scroll-progress"
@@ -75,6 +76,7 @@ export default function Home() {
         <ResumeSection />
         <Contact />
         <Footer />
+        <Chatbot />
       </main>
     </>
   )
