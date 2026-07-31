@@ -265,7 +265,7 @@ export default function Hero() {
             onClick={(e) => {
               e.preventDefault()
               const link = document.createElement("a")
-              link.href = "/Resume.pdf"
+              link.href = "/Resume_latest.pdf"
               link.download = "Devashish_Bose_Resume.pdf"
               document.body.appendChild(link)
               link.click()

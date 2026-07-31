@@ -626,3 +626,91 @@ textarea:focus {
 .dark .corner-glow-br {
   background: hsla(160, 65%, 35%, 0.1);
 }
+
+/* ===== CHATBOT STYLES ===== */
+
+/* FAB button cursor override */
+.chatbot-fab {
+  cursor: pointer !important;
+}
+
+/* Chat panel */
+.chatbot-panel {
+  background: hsl(0 0% 100% / 0.95);
+  backdrop-filter: blur(20px);
+}
+
+.dark .chatbot-panel {
+  background: hsl(224 40% 7% / 0.95);
+}
+
+/* Messages scrollbar */
+.chatbot-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chatbot-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+  background: hsl(var(--aura-indigo) / 0.2);
+  border-radius: 2px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--aura-indigo) / 0.4);
+}
+
+/* Typing indicator dots */
+.chatbot-typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--aura-indigo) / 0.5);
+  animation: chatbot-typing 1.2s ease-in-out infinite;
+}
+
+@keyframes chatbot-typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* Suggestion chips hover cursor */
+.chatbot-chip {
+  cursor: pointer !important;
+}
+
+/* Input and send button cursor */
+.chatbot-input-area input {
+  cursor: text !important;
+}
+
+.chatbot-input-area button {
+  cursor: pointer !important;
+}
+
+/* Header close button cursor */
+.chatbot-header button {
+  cursor: pointer !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .chatbot-panel {
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+  }
+}

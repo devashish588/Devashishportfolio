@@ -17,6 +17,8 @@ import {
   Target,
   TrendingUp,
   Users,
+  Bot,
+  Shield,
   type LucideIcon,
 } from "lucide-react"
 import { motion, useInView } from "framer-motion"
@@ -68,24 +70,24 @@ interface RoadmapItem {
 
 const spotlightProject = {
   title: "Taskerzzz",
-  subtitle: "Modern Productivity Platform",
+  subtitle: "Role-Based Collaboration Platform",
   description:
-    "A modern productivity and workflow management platform focused on task automation, scalable workflows, collaboration, and productivity analytics. Built with a startup-grade architecture designed for scale.",
+    "A full-stack role-based collaboration platform with Admin/Tasker separation, JWT authentication, RBAC, CRUD APIs for project/task management, deadline tracking, and overdue monitoring. Designed a normalized PostgreSQL schema using Prisma ORM with real-time productivity visibility via a centralized dashboard.",
   features: [
-    { icon: Zap, title: "Task Automation", desc: "Intelligent workflow automation engine" },
-    { icon: Users, title: "Collaboration", desc: "Real-time team workflows & sharing" },
-    { icon: BarChart3, title: "Analytics", desc: "Productivity insights & metrics" },
-    { icon: Brain, title: "AI Integration", desc: "Smart productivity & suggestions" },
-    { icon: Layers, title: "Scalable Architecture", desc: "Enterprise-ready backend systems" },
-    { icon: Sparkles, title: "Modern UX", desc: "Premium design & interactions" },
+    { icon: Shield, title: "RBAC & JWT Auth", desc: "Secure role-based access control" },
+    { icon: Users, title: "Admin/Tasker Roles", desc: "Separated role workflows" },
+    { icon: Zap, title: "Deadline Tracking", desc: "Overdue monitoring dashboard" },
+    { icon: Database, title: "Prisma ORM", desc: "Normalized PostgreSQL schema" },
+    { icon: Layers, title: "CRUD APIs", desc: "Full project/task management" },
+    { icon: Sparkles, title: "Live Dashboard", desc: "Real-time productivity visibility" },
   ] as SpotlightFeature[],
   roadmap: [
-    { phase: "Phase 1", title: "Core Task Platform & Workflows", status: "in-progress" as const },
+    { phase: "Phase 1", title: "Core Task Platform & RBAC", status: "completed" as const },
     { phase: "Phase 2", title: "AI-Powered Smart Features", status: "planned" as const },
     { phase: "Phase 3", title: "Team Collaboration System", status: "planned" as const },
     { phase: "Phase 4", title: "Analytics & Insights Dashboard", status: "planned" as const },
   ] as RoadmapItem[],
-  technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+  technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "PostgreSQL", "Prisma", "JWT"],
   github: "https://github.com/devashish588/Taskerzzz",
   liveUrl: "https://taskerzzz-production.up.railway.app/",
 }
@@ -106,6 +108,38 @@ interface FeaturedProject {
 }
 
 const featuredProjects: FeaturedProject[] = [
+  {
+    title: "Applyr — AI Job Application Agent",
+    category: "AI Engineering",
+    overview:
+      "A 5-agent autonomous LangGraph pipeline powered by Groq/Llama-4 for end-to-end job automation — web search via Tavily, 6-level resume parsing, JD fit scoring, cover letter generation, and cold email drafting with a hard confidence gate (<70% blocked). Ships with a real-time Flask dashboard featuring SSE, drag-and-drop JD upload, and dual email provider support.",
+    architectureHighlights: [
+      "5-agent autonomous LangGraph pipeline with Groq/Llama-4",
+      "Tavily-powered web search for job discovery",
+      "6-level resume parsing with JD fit scoring",
+      "Hard confidence gate — blocks applications below 70% match",
+    ],
+    engineeringChallenges: [
+      "Orchestrating 5 autonomous agents with reliable state management",
+      "Building real-time SSE pipeline health diagnostics",
+      "Implementing dual email provider fallback (Resend + Gmail OAuth)",
+    ],
+    impactMetrics: [
+      { value: "5-Agent", label: "LangGraph Pipeline" },
+      { value: "<70%", label: "Auto-Blocked" },
+      { value: "Real-time", label: "SSE Dashboard" },
+    ],
+    technologies: ["LangGraph", "Groq", "Llama-4", "Flask", "PostgreSQL", "Tavily"],
+    github: "https://github.com/devashish588/Applyr",
+    accentColor: "emerald",
+    accentClasses: {
+      text: "text-emerald-600",
+      bg: "bg-emerald-50",
+      border: "border-emerald-200",
+      gradient: "from-emerald-500 to-teal-500",
+    },
+    icon: Bot,
+  },
   {
     title: "Logic Looper",
     category: "Full Stack Development",
@@ -382,7 +416,9 @@ function SpotlightCard() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.4 + i * 0.1, duration: 0.5 }}
                   className={`p-3 rounded-xl border transition-all duration-300 ${
-                    item.status === "in-progress"
+                    item.status === "completed"
+                      ? "bg-emerald-50 border-emerald-200"
+                      : item.status === "in-progress"
                       ? "bg-indigo-50 border-indigo-200"
                       : "bg-slate-50 border-slate-200/60"
                   }`}
@@ -395,19 +431,23 @@ function SpotlightCard() {
                   </span>
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      item.status === "in-progress"
+                      item.status === "completed"
+                        ? "text-emerald-600"
+                        : item.status === "in-progress"
                         ? "text-indigo-600"
                         : "text-muted-foreground"
                     }`}
                   >
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        item.status === "in-progress"
+                        item.status === "completed"
+                          ? "bg-emerald-500"
+                          : item.status === "in-progress"
                           ? "bg-indigo-500 status-pulse"
                           : "bg-slate-400"
                       }`}
                     />
-                    {item.status === "in-progress" ? "In Progress" : "Planned"}
+                    {item.status === "completed" ? "Completed" : item.status === "in-progress" ? "In Progress" : "Planned"}
                   </span>
                 </motion.div>
               ))}

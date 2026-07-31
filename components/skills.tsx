@@ -31,7 +31,7 @@ const categories: StackCategory[] = [
   {
     title: "AI & LLM Engineering",
     icon: Brain,
-    skills: ["Python", "LangChain", "HuggingFace", "RLHF", "SFT", "RAG", "Vector DBs"],
+    skills: ["Python", "LangChain", "LangGraph", "HuggingFace", "RLHF", "SFT", "RAG", "Vector DBs"],
     gradient: "from-violet-500 to-purple-500",
     iconColor: "text-violet-600",
     bgColor: "bg-violet-50",
@@ -40,7 +40,7 @@ const categories: StackCategory[] = [
   {
     title: "Frontend Engineering",
     icon: Layout,
-    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    skills: ["React", "Vite", "Tailwind CSS", "HTML5", "CSS3", "Bootstrap"],
     gradient: "from-blue-500 to-cyan-500",
     iconColor: "text-blue-600",
     bgColor: "bg-blue-50",
@@ -49,7 +49,7 @@ const categories: StackCategory[] = [
   {
     title: "Backend Systems",
     icon: Server,
-    skills: ["FastAPI", "Node.js", "Flask", "REST APIs"],
+    skills: ["Node.js", "FastAPI", "Flask", "Django", "Express.js", "REST APIs"],
     gradient: "from-emerald-500 to-green-500",
     iconColor: "text-emerald-600",
     bgColor: "bg-emerald-50",
@@ -58,7 +58,7 @@ const categories: StackCategory[] = [
   {
     title: "Databases",
     icon: Database,
-    skills: ["PostgreSQL", "MongoDB", "ChromaDB", "MySQL"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "ChromaDB", "FAISS"],
     gradient: "from-amber-500 to-orange-500",
     iconColor: "text-amber-600",
     bgColor: "bg-amber-50",
@@ -67,7 +67,7 @@ const categories: StackCategory[] = [
   {
     title: "Data Engineering",
     icon: BarChart3,
-    skills: ["Pandas", "Scikit-Learn", "Hadoop", "Hive", "MapReduce"],
+    skills: ["Pandas", "NumPy", "Scikit-Learn", "Hadoop", "Hive", "MapReduce"],
     gradient: "from-rose-500 to-pink-500",
     iconColor: "text-rose-600",
     bgColor: "bg-rose-50",
@@ -83,9 +83,9 @@ const categories: StackCategory[] = [
     borderColor: "border-teal-200",
   },
   {
-    title: "Deployment & Tools",
+    title: "DevOps & Tools",
     icon: Wrench,
-    skills: ["Docker", "Git", "Jupyter", "VS Code"],
+    skills: ["Git", "Docker", "Railway", "Vercel", "Netlify", "Jupyter"],
     gradient: "from-indigo-500 to-blue-500",
     iconColor: "text-indigo-600",
     bgColor: "bg-indigo-50",
@@ -95,17 +95,16 @@ const categories: StackCategory[] = [
 
 // All skills for the marquee ticker
 const allSkills = [
-  "Python", "FastAPI", "LangChain", "HuggingFace", "React", "Next.js",
-  "Node.js", "PostgreSQL", "MongoDB", "ChromaDB", "Docker", "Tailwind CSS",
-  "Framer Motion", "Streamlit", "Flask", "Pandas", "Power BI", "RLHF",
-  "SFT", "RAG", "Vector DBs", "REST APIs", "Scikit-Learn", "Git",
+  "Python", "JavaScript", "FastAPI", "LangChain", "LangGraph", "HuggingFace", "React", "Vite",
+  "Node.js", "Express.js", "PostgreSQL", "MongoDB", "ChromaDB", "FAISS", "Docker", "Tailwind CSS",
+  "Streamlit", "Flask", "Django", "Pandas", "NumPy", "Power BI", "RLHF",
+  "SFT", "RAG", "REST APIs", "Scikit-Learn", "Git", "Prisma", "JWT",
 ]
 
 const certifications = [
-  { name: "Introduction to SQL", org: "Simplilearn", date: "Mar 2025" },
-  { name: "R Programming", org: "Simplilearn", date: "Jan 2025" },
-  { name: "Power BI Virtual Internship", org: "PwC Forage", date: "Jul 2024" },
-  { name: "Python Basics", org: "Infosys Springboard", date: "Mar 2023" },
+  { name: "Oracle Agentic AI Foundations Associate", org: "Oracle University", date: "Jun 2026" },
+  { name: "AWS Cloud Practitioner Essentials", org: "AWS Skill Builder", date: "Jun 2026" },
+  { name: "GitHub Foundations Certification", org: "GitHub Education", date: "Jun 2026" },
 ]
 
 const coreCompetencies = [

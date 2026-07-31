@@ -119,13 +119,14 @@ export default function About() {
             <div className="space-y-4 text-muted-foreground font-inter leading-relaxed">
               <p className="text-base md:text-lg">
                 I&apos;m a B.Tech student in Internet of Things at Madhav Institute
-                of Technology and Science (RGPV, Gwalior), who pivoted from
+                of Technology and Science (MITS, Gwalior), who pivoted from
                 hardware systems into{" "}
                 <span className="text-foreground font-medium">
                   AI engineering and full-stack development
                 </span>
-                . I build production-grade systems that combine machine learning,
-                modern web technologies, and scalable architectures.
+                . I build end-to-end, from role-based platforms and RAG pipelines
+                to autonomous multi-agent systems, with a consistent focus on
+                measurable, production-ready results.
               </p>
 
               <p>
@@ -187,7 +188,7 @@ export default function About() {
                   MITS, RGPV Gwalior
                 </span>
                 <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-1 block">
-                  Last Sem SGPA: 8.4
+                  CGPA: 7.5
                 </span>
               </div>
               <div className="p-4 rounded-xl bg-white dark:bg-card border border-border/50 shadow-sm">

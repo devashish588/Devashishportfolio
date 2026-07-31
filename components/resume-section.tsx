@@ -23,15 +23,15 @@ const quickHighlights = [
   },
   {
     icon: Award,
-    label: "4 Certifications",
-    detail: "SQL, Python, Power BI, R",
+    label: "3 Certifications",
+    detail: "Oracle AI, AWS, GitHub",
     color: "text-amber-600",
     bg: "bg-amber-50",
     border: "border-amber-200",
   },
   {
     icon: FileText,
-    label: "11+ Projects",
+    label: "12+ Projects",
     detail: "AI, Full Stack, Data Science",
     color: "text-emerald-600",
     bg: "bg-emerald-50",
@@ -102,8 +102,8 @@ export default function ResumeSection() {
             </h3>
             <div className="flex flex-wrap gap-2">
               {[
-                "Python", "React", "Next.js", "FastAPI", "LangChain",
-                "PostgreSQL", "Node.js", "Tailwind CSS", "Power BI", "Docker",
+                "Python", "React", "Vite", "FastAPI", "LangChain", "LangGraph",
+                "PostgreSQL", "Node.js", "Express.js", "Tailwind CSS", "Docker",
               ].map((skill) => (
                 <span
                   key={skill}
@@ -124,7 +124,7 @@ export default function ResumeSection() {
               onClick={(e) => {
                 e.preventDefault()
                 const link = document.createElement("a")
-                link.href = "/Resume.pdf"
+                link.href = "/Resume_latest.pdf"
                 link.download = "Devashish_Bose_Resume.pdf"
                 document.body.appendChild(link)
                 link.click()

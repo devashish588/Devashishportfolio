@@ -55,7 +55,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${openSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased">
+      <body className="antialiased" suppressHydrationWarning>
         <SkipLink />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
