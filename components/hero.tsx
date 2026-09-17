@@ -218,7 +218,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 1.2 }}
           className="max-w-md mx-auto mb-12"
         >
-          <div className="font-jetbrains-mono text-sm bg-white border border-slate-200 rounded-xl p-4 text-left shadow-sm">
+          <div className="font-jetbrains-mono text-sm bg-card border border-border rounded-xl p-4 text-left shadow-sm">
             <div className="flex items-center gap-1.5 mb-3">
               <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
@@ -229,14 +229,14 @@ export default function Hero() {
             </div>
             <div className="space-y-1">
               <div>
-                <span className="text-emerald-600">❯</span>
+                <span className="text-emerald-600 dark:text-emerald-400">❯</span>
                 <span className="text-foreground/80"> whoami</span>
               </div>
-              <div className="text-indigo-600">
+              <div className="text-indigo-600 dark:text-indigo-400">
                 → ai-engineer + full-stack-developer
               </div>
               <div>
-                <span className="text-emerald-600">❯</span>
+                <span className="text-emerald-600 dark:text-emerald-400">❯</span>
                 <span className="text-foreground/80"> cat focus.txt</span>
               </div>
               <div className="text-muted-foreground">
@@ -255,7 +255,7 @@ export default function Hero() {
         >
           <MagneticButton
             onClick={scrollToProjects}
-            className="px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-shadow duration-300 text-sm"
+            className="px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-shadow duration-300 text-sm"
             aria-label="View my work"
           >
             View My Work

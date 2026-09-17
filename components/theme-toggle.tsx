@@ -6,7 +6,7 @@ import { Sun, Moon } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ThemeToggle() {
 
   if (!mounted) return null
 
-  const isDark = theme === "dark"
+  const isDark = resolvedTheme === "dark"
 
   return (
     <button

@@ -165,10 +165,10 @@ export default function Contact() {
             </h3>
 
             {[
-              { icon: Mail, label: "Email", value: "bosedevashish7@gmail.com", href: "mailto:bosedevashish7@gmail.com", color: "text-blue-600", bg: "bg-blue-50", border: "border-blue-200" },
-              { icon: Phone, label: "Phone", value: "+91-910264397", href: "tel:+91-910264397", color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200" },
-              { icon: Linkedin, label: "LinkedIn", value: "Devashish Bose", href: "https://linkedin.com/in/devashish-bose-bb044223a", color: "text-violet-600", bg: "bg-violet-50", border: "border-violet-200" },
-              { icon: Github, label: "GitHub", value: "devashish588", href: "https://github.com/devashish588", color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-200" },
+              { icon: Mail, label: "Email", value: "bosedevashish7@gmail.com", href: "mailto:bosedevashish7@gmail.com", color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-500/10", border: "border-blue-200 dark:border-blue-500/20" },
+              { icon: Phone, label: "Phone", value: "+91-910264397", href: "tel:+91-910264397", color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10", border: "border-emerald-200 dark:border-emerald-500/20" },
+              { icon: Linkedin, label: "LinkedIn", value: "Devashish Bose", href: "https://linkedin.com/in/devashish-bose-bb044223a", color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-500/10", border: "border-violet-200 dark:border-violet-500/20" },
+              { icon: Github, label: "GitHub", value: "devashish588", href: "https://github.com/devashish588", color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-500/10", border: "border-amber-200 dark:border-amber-500/20" },
             ].map((item) => (
               <a
                 key={item.label}
@@ -187,9 +187,9 @@ export default function Contact() {
               </a>
             ))}
 
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200">
-              <div className="w-10 h-10 rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-center">
-                <MapPin className="w-4 h-4 text-rose-600" />
+            <div className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border">
+              <div className="w-10 h-10 rounded-lg bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 flex items-center justify-center">
+                <MapPin className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               </div>
               <div>
                 <span className="text-xs text-muted-foreground font-outfit block">Location</span>
@@ -265,7 +265,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                className="w-full flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
               >
                 {isSubmitting ? (
                   <>

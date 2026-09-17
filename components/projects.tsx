@@ -100,7 +100,7 @@ interface FeaturedProject {
   engineeringChallenges: string[]
   impactMetrics: { value: string; label: string }[]
   technologies: string[]
-  github: string
+  github?: string
   liveUrl?: string
   accentColor: string
   accentClasses: { text: string; bg: string; border: string; gradient: string }
@@ -112,30 +112,30 @@ const featuredProjects: FeaturedProject[] = [
     title: "Applyr — AI Job Application Agent",
     category: "AI Engineering",
     overview:
-      "A 5-agent autonomous LangGraph pipeline powered by Groq/Llama-4 for end-to-end job automation — web search via Tavily, 6-level resume parsing, JD fit scoring, cover letter generation, and cold email drafting with a hard confidence gate (<70% blocked). Ships with a real-time Flask dashboard featuring SSE, drag-and-drop JD upload, and dual email provider support.",
+      "A 5-agent autonomous LangGraph pipeline powered by Groq/Llama-4 for end-to-end job automation — Tavily web search for job discovery, 6-level resume parsing, JD fit scoring, cover letter generation, and cold email drafting behind a hard 70% confidence gate. Ships with a real-time Flask/SSE dashboard featuring drag-and-drop JD upload and dual email delivery via Resend + Gmail OAuth.",
     architectureHighlights: [
-      "5-agent autonomous LangGraph pipeline with Groq/Llama-4",
-      "Tavily-powered web search for job discovery",
-      "6-level resume parsing with JD fit scoring",
-      "Hard confidence gate — blocks applications below 70% match",
+      "5-agent autonomous LangGraph pipeline powered by Groq/Llama-4",
+      "Tavily web search for job discovery + 6-level resume parsing with JD fit scoring",
+      "Hard 70% confidence gate — blocks low-match applications",
+      "Real-time Flask dashboard with SSE, drag-and-drop JD upload, Resend + Gmail OAuth delivery",
     ],
     engineeringChallenges: [
-      "Orchestrating 5 autonomous agents with reliable state management",
-      "Building real-time SSE pipeline health diagnostics",
-      "Implementing dual email provider fallback (Resend + Gmail OAuth)",
+      "Coordinating 5 specialized agents in one reliable LangGraph workflow",
+      "Streaming live pipeline state and health diagnostics over SSE",
+      "Dual-provider email delivery (Resend + Gmail OAuth) without duplicate sends",
     ],
     impactMetrics: [
       { value: "5-Agent", label: "LangGraph Pipeline" },
       { value: "<70%", label: "Auto-Blocked" },
       { value: "Real-time", label: "SSE Dashboard" },
     ],
-    technologies: ["LangGraph", "Groq", "Llama-4", "Flask", "PostgreSQL", "Tavily"],
+    technologies: ["LangGraph", "Groq", "Llama-4", "Flask", "PostgreSQL", "Tavily", "Resend", "Gmail OAuth", "SSE"],
     github: "https://github.com/devashish588/Applyr",
     accentColor: "emerald",
     accentClasses: {
-      text: "text-emerald-600",
-      bg: "bg-emerald-50",
-      border: "border-emerald-200",
+      text: "text-emerald-600 dark:text-emerald-400",
+      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+      border: "border-emerald-200 dark:border-emerald-500/20",
       gradient: "from-emerald-500 to-teal-500",
     },
     icon: Bot,
@@ -166,9 +166,9 @@ const featuredProjects: FeaturedProject[] = [
     liveUrl: "https://logic-looper-nine.vercel.app/",
     accentColor: "blue",
     accentClasses: {
-      text: "text-blue-600",
-      bg: "bg-blue-50",
-      border: "border-blue-200",
+      text: "text-blue-600 dark:text-blue-400",
+      bg: "bg-blue-50 dark:bg-blue-500/10",
+      border: "border-blue-200 dark:border-blue-500/20",
       gradient: "from-blue-500 to-cyan-500",
     },
     icon: Code2,
@@ -198,12 +198,53 @@ const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/devashish588/AI_Document_Search",
     accentColor: "violet",
     accentClasses: {
-      text: "text-violet-600",
-      bg: "bg-violet-50",
-      border: "border-violet-200",
+      text: "text-violet-600 dark:text-violet-400",
+      bg: "bg-violet-50 dark:bg-violet-500/10",
+      border: "border-violet-200 dark:border-violet-500/20",
       gradient: "from-violet-500 to-purple-500",
     },
     icon: Brain,
+  },
+  {
+    title: "HybridRAG",
+    category: "RAG / AI Engineering",
+    overview:
+      "A production-oriented RAG document search system combining dense semantic retrieval with BM25 lexical retrieval and Reciprocal Rank Fusion (RRF), with a FastAPI backend, ChromaDB, FastEmbed embeddings, and a modern frontend.",
+    architectureHighlights: [
+      "Section-aware document ingestion and chunking",
+      "Dense vector retrieval with FastEmbed + ChromaDB",
+      "BM25 lexical retrieval for exact-term matching",
+      "Reciprocal Rank Fusion for hybrid retrieval",
+    ],
+    engineeringChallenges: [
+      "Improving retrieval quality for both semantic and exact-term queries",
+      "Maintaining deterministic, metadata-rich knowledge-base chunks",
+      "Validating retrieval quality and grounded/out-of-domain behavior",
+    ],
+    impactMetrics: [
+      { value: "37", label: "KB chunks" },
+      { value: "100%", label: "Recall@4" },
+      { value: "0%", label: "Zero@4" },
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "ChromaDB",
+      "FastEmbed",
+      "BM25",
+      "Hybrid Retrieval",
+      "Reciprocal Rank Fusion",
+      "Next.js/React",
+    ],
+    accentColor: "indigo",
+    accentClasses: {
+      text: "text-indigo-600 dark:text-indigo-400",
+      bg: "bg-indigo-50 dark:bg-indigo-500/10",
+      border: "border-indigo-200 dark:border-indigo-500/20",
+      gradient: "from-indigo-500 to-violet-500",
+    },
+    icon: Database,
   },
   {
     title: "Customer Segmentation System",
@@ -230,9 +271,9 @@ const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/devashish588/Customer_Segmentation_System",
     accentColor: "cyan",
     accentClasses: {
-      text: "text-teal-600",
-      bg: "bg-teal-50",
-      border: "border-teal-200",
+      text: "text-teal-600 dark:text-teal-400",
+      bg: "bg-teal-50 dark:bg-teal-500/10",
+      border: "border-teal-200 dark:border-teal-500/20",
       gradient: "from-cyan-500 to-teal-500",
     },
     icon: BarChart3,
@@ -349,16 +390,16 @@ function SpotlightCard() {
     >
       <div className="gradient-border animate-glow-border">
         <div
-          className="spotlight-card bg-white p-8 md:p-12 rounded-3xl"
+          className="spotlight-card bg-card p-8 md:p-12 rounded-3xl"
           onMouseMove={handleMouseMove}
         >
           {/* Header */}
           <div className="flex flex-wrap items-center gap-4 mb-8">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 text-sm font-medium font-outfit">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-medium font-outfit">
               <span className="w-2 h-2 rounded-full bg-emerald-500 status-pulse" />
               Currently Building
             </span>
-            <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-600 text-xs font-jetbrains-mono">
+            <span className="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-jetbrains-mono">
               2024 — Present
             </span>
           </div>
@@ -366,7 +407,7 @@ function SpotlightCard() {
           {/* Title & Description */}
           <div className="mb-10">
             <div className="flex items-center gap-4 mb-4">
-              <Rocket className="w-8 h-8 text-indigo-600" />
+              <Rocket className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
               <h3 className="text-3xl md:text-4xl font-black font-outfit gradient-text-primary tracking-tight">
                 {spotlightProject.title}
               </h3>
@@ -390,9 +431,9 @@ function SpotlightCard() {
               <motion.div
                 key={i}
                 variants={scaleIn}
-                className="group p-4 rounded-xl bg-slate-50 border border-slate-200/60 hover:border-indigo-200 transition-all duration-300 hover:shadow-md"
+                className="group p-4 rounded-xl bg-muted/40 dark:bg-muted/20 border border-border hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md dark:hover:shadow-none"
               >
-                <feature.icon className="w-5 h-5 text-indigo-600 mb-2 group-hover:scale-110 transition-transform" />
+                <feature.icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400 mb-2 group-hover:scale-110 transition-transform" />
                 <h4 className="text-sm font-semibold font-outfit text-foreground mb-1">
                   {feature.title}
                 </h4>
@@ -417,10 +458,10 @@ function SpotlightCard() {
                   transition={{ delay: 0.4 + i * 0.1, duration: 0.5 }}
                   className={`p-3 rounded-xl border transition-all duration-300 ${
                     item.status === "completed"
-                      ? "bg-emerald-50 border-emerald-200"
+                      ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20"
                       : item.status === "in-progress"
-                      ? "bg-indigo-50 border-indigo-200"
-                      : "bg-slate-50 border-slate-200/60"
+                      ? "bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-500/20"
+                      : "bg-muted/40 dark:bg-muted/20 border-border"
                   }`}
                 >
                   <span className="text-xs font-jetbrains-mono text-muted-foreground block mb-1">
@@ -432,9 +473,9 @@ function SpotlightCard() {
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
                       item.status === "completed"
-                        ? "text-emerald-600"
+                        ? "text-emerald-600 dark:text-emerald-400"
                         : item.status === "in-progress"
-                        ? "text-indigo-600"
+                        ? "text-indigo-600 dark:text-indigo-400"
                         : "text-muted-foreground"
                     }`}
                   >
@@ -444,7 +485,7 @@ function SpotlightCard() {
                           ? "bg-emerald-500"
                           : item.status === "in-progress"
                           ? "bg-indigo-500 status-pulse"
-                          : "bg-slate-400"
+                          : "bg-muted-foreground/50"
                       }`}
                     />
                     {item.status === "completed" ? "Completed" : item.status === "in-progress" ? "In Progress" : "Planned"}
@@ -460,7 +501,7 @@ function SpotlightCard() {
               {spotlightProject.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 text-xs font-medium font-outfit rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200"
+                  className="px-3 py-1 text-xs font-medium font-outfit rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20"
                 >
                   {tech}
                 </span>
@@ -471,7 +512,7 @@ function SpotlightCard() {
                 href={spotlightProject.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold text-sm hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold text-sm hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-all duration-300 hover:scale-105"
               >
                 <ExternalLink size={16} />
                 Live Demo
@@ -481,7 +522,7 @@ function SpotlightCard() {
                 href={spotlightProject.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 text-foreground font-outfit font-semibold text-sm hover:border-indigo-200 hover:bg-indigo-50 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-foreground font-outfit font-semibold text-sm hover:border-indigo-200 dark:hover:border-indigo-500/30 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-all duration-300"
               >
                 <Github size={16} />
                 Source
@@ -514,7 +555,7 @@ function FeaturedProjectCard({
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       variants={fadeInUp}
-      className="group rounded-2xl border border-border/60 bg-white hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-50 transition-all duration-500 overflow-hidden mb-8"
+      className="group rounded-2xl border border-border/60 bg-card hover:border-indigo-200 dark:hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-50 dark:hover:shadow-indigo-950/20 transition-all duration-500 overflow-hidden mb-8"
     >
       <div className="p-8 md:p-10">
         {/* Category Badge */}
@@ -528,7 +569,7 @@ function FeaturedProjectCard({
         </div>
 
         {/* Title */}
-        <h3 className="text-2xl md:text-3xl font-bold font-outfit text-foreground mb-4 tracking-tight group-hover:text-indigo-600 transition-colors duration-300">
+        <h3 className="text-2xl md:text-3xl font-bold font-outfit text-foreground mb-4 tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-300">
           {project.title}
         </h3>
 
@@ -598,7 +639,7 @@ function FeaturedProjectCard({
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 text-xs font-medium font-outfit rounded-full bg-slate-100 text-foreground/70 border border-slate-200"
+              className="px-3 py-1 text-xs font-medium font-outfit rounded-full bg-muted/40 dark:bg-muted/20 text-foreground/70 border border-border"
             >
               {tech}
             </span>
@@ -612,22 +653,24 @@ function FeaturedProjectCard({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-5 py-2 rounded-xl font-outfit font-semibold text-sm bg-gradient-to-r ${project.accentClasses.gradient} text-white hover:shadow-lg transition-all duration-300 hover:scale-105`}
+              className={`inline-flex items-center gap-2 px-5 py-2 rounded-xl font-outfit font-semibold text-sm bg-gradient-to-r ${project.accentClasses.gradient} text-white hover:shadow-lg dark:hover:shadow-indigo-900/30 transition-all duration-300 hover:scale-105`}
             >
               <ExternalLink size={14} />
               Live Demo
             </a>
           )}
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-5 py-2 rounded-xl font-outfit font-semibold text-sm border ${project.accentClasses.border} ${project.accentClasses.text} hover:${project.accentClasses.bg} transition-all duration-300`}
-          >
-            <Github size={16} />
-            Source Code
-            <ArrowUpRight size={14} />
-          </a>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 px-5 py-2 rounded-xl font-outfit font-semibold text-sm border ${project.accentClasses.border} ${project.accentClasses.text} transition-all duration-300`}
+            >
+              <Github size={16} />
+              Source Code
+              <ArrowUpRight size={14} />
+            </a>
+          )}
         </div>
       </div>
     </motion.article>
@@ -654,7 +697,7 @@ function CompactProjectCard({
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="group professional-card rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-indigo-50 transition-all duration-500"
+      className="group professional-card rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-indigo-50 dark:hover:shadow-indigo-950/20 transition-all duration-500"
     >
       {/* Image header */}
       {project.image && (
@@ -665,17 +708,17 @@ function CompactProjectCard({
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
         </div>
       )}
 
       {/* Content */}
       <div className="p-6">
-        <span className="text-xs font-medium font-outfit text-indigo-600 mb-2 block">
+        <span className="text-xs font-medium font-outfit text-indigo-600 dark:text-indigo-400 mb-2 block">
           {project.category}
         </span>
 
-        <h3 className="text-lg font-bold font-outfit text-foreground mb-2 group-hover:text-indigo-600 transition-colors duration-300 leading-tight">
+        <h3 className="text-lg font-bold font-outfit text-foreground mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-300 leading-tight">
           {project.title}
         </h3>
 
@@ -687,7 +730,7 @@ function CompactProjectCard({
           {project.technologies.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="px-2 py-0.5 text-[11px] font-medium font-outfit rounded-full bg-slate-100 text-muted-foreground border border-slate-200"
+              className="px-2 py-0.5 text-[11px] font-medium font-outfit rounded-full bg-muted/40 dark:bg-muted/20 text-muted-foreground border border-border"
             >
               {tech}
             </span>
@@ -698,7 +741,7 @@ function CompactProjectCard({
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-outfit font-medium text-muted-foreground hover:text-indigo-600 transition-colors duration-300"
+          className="inline-flex items-center gap-1.5 text-sm font-outfit font-medium text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300"
         >
           <Github size={14} />
           <span>View Source</span>

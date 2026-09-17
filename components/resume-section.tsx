@@ -9,33 +9,33 @@ const quickHighlights = [
     icon: Briefcase,
     label: "3 Internships",
     detail: "AI, Full Stack, Analytics",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
+    color: "text-blue-600 dark:text-blue-400",
+    bg: "bg-blue-50 dark:bg-blue-500/10",
+    border: "border-blue-200 dark:border-blue-500/20",
   },
   {
     icon: GraduationCap,
     label: "B.Tech in IoT",
     detail: "MITS, RGPV Gwalior",
-    color: "text-violet-600",
-    bg: "bg-violet-50",
-    border: "border-violet-200",
+    color: "text-violet-600 dark:text-violet-400",
+    bg: "bg-violet-50 dark:bg-violet-500/10",
+    border: "border-violet-200 dark:border-violet-500/20",
   },
   {
     icon: Award,
     label: "3 Certifications",
     detail: "Oracle AI, AWS, GitHub",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
+    color: "text-amber-600 dark:text-amber-400",
+    bg: "bg-amber-50 dark:bg-amber-500/10",
+    border: "border-amber-200 dark:border-amber-500/20",
   },
   {
     icon: FileText,
     label: "12+ Projects",
     detail: "AI, Full Stack, Data Science",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
+    color: "text-emerald-600 dark:text-emerald-400",
+    bg: "bg-emerald-50 dark:bg-emerald-500/10",
+    border: "border-emerald-200 dark:border-emerald-500/20",
   },
 ]
 
@@ -130,7 +130,7 @@ export default function ResumeSection() {
                 link.click()
                 document.body.removeChild(link)
               }}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 hover:scale-105 text-sm"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-all duration-300 hover:scale-105 text-sm"
             >
               <Download size={18} />
               Download Resume (PDF)

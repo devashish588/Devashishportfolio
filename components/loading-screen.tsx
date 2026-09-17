@@ -104,14 +104,14 @@ export default function LoadingScreen() {
           transition={{ delay: 0.8, duration: 0.3 }}
           className="space-y-3"
         >
-          <div className="w-64 h-0.5 bg-slate-200 rounded-full mx-auto overflow-hidden">
+          <div className="w-64 h-0.5 bg-muted rounded-full mx-auto overflow-hidden">
             <motion.div
               className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
               style={{ width: `${progress}%` }}
               transition={{ duration: 0.2 }}
             />
           </div>
-          <span className="text-indigo-600 text-sm font-jetbrains-mono font-bold">
+          <span className="text-indigo-600 dark:text-indigo-400 text-sm font-jetbrains-mono font-bold">
             {Math.round(progress)}%
           </span>
         </motion.div>

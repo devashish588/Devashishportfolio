@@ -15,36 +15,36 @@ const highlights = [
     title: "Engineering Journey",
     description:
       "B.Tech IoT → AI Engineer pivot. Transitioned from hardware systems to building production AI pipelines and full-stack applications.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
+    color: "text-blue-600 dark:text-blue-400",
+    bg: "bg-blue-50 dark:bg-blue-500/10",
+    border: "border-blue-200 dark:border-blue-500/20",
   },
   {
     icon: Brain,
     title: "AI & LLM Focus",
     description:
       "Hands-on with RLHF, SFT, RAG pipelines, and LLM post-training. Building systems that make AI useful in production.",
-    color: "text-violet-600",
-    bg: "bg-violet-50",
-    border: "border-violet-200",
+    color: "text-violet-600 dark:text-violet-400",
+    bg: "bg-violet-50 dark:bg-violet-500/10",
+    border: "border-violet-200 dark:border-violet-500/20",
   },
   {
     icon: Lightbulb,
     title: "Product Mindset",
     description:
       "Building real products, not just projects. Every system designed with user experience, scalability, and business impact in mind.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
+    color: "text-amber-600 dark:text-amber-400",
+    bg: "bg-amber-50 dark:bg-amber-500/10",
+    border: "border-amber-200 dark:border-amber-500/20",
   },
   {
     icon: Layers,
     title: "System Design",
     description:
       "Scalable backends, data pipelines, and modular architectures. Thinking in systems, not scripts.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
+    color: "text-emerald-600 dark:text-emerald-400",
+    bg: "bg-emerald-50 dark:bg-emerald-500/10",
+    border: "border-emerald-200 dark:border-emerald-500/20",
   },
 ]
 
