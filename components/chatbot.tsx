@@ -70,7 +70,9 @@ export default function Chatbot() {
     }
   }, [isOpen])
 
-  // Send message
+  const abortControllerRef = useRef<AbortController | null>(null)
+
+  // Send message — Phase 5 streaming (SSE) with fallback to non-streaming
   const sendMessage = async (text: string) => {
     const trimmed = text.trim()
     if (!trimmed || isLoading) return
@@ -86,40 +88,117 @@ export default function Chatbot() {
     setInput("")
     setIsLoading(true)
 
+    const botId = `bot-${Date.now()}`
+    // Create empty assistant message immediately for progressive rendering
+    setMessages((prev) => [...prev, { id: botId, role: "bot", content: "", timestamp: new Date() }])
+
+    const abortController = new AbortController()
+    abortControllerRef.current = abortController
+
+    const updateBotMessage = (content: string) => {
+      setMessages((prev) => prev.map((m) => (m.id === botId ? { ...m, content } : m)))
+    }
+
     try {
-      const res = await fetch(`${API_URL}/chat`, {
+      // Try streaming endpoint first
+      const res = await fetch(`${API_URL}/chat/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: trimmed }),
+        signal: abortController.signal,
       })
 
-      if (!res.ok) {
+      if (!res.ok || !res.body) {
         throw new Error(`HTTP ${res.status}`)
       }
 
-      const data = await res.json()
+      const reader = res.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ""
+      let fullText = ""
+      let doneReceived = false
 
-      const botMsg: Message = {
-        id: `bot-${Date.now()}`,
-        role: "bot",
-        content: data.response || "I couldn't process that. Please try again.",
-        timestamp: new Date(),
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+        // Parse SSE events
+        const events = buffer.split("\n\n")
+        buffer = events.pop() || ""
+        for (const eventBlock of events) {
+          if (!eventBlock.trim()) continue
+          const lines = eventBlock.split("\n")
+          let eventType = "message"
+          let dataStr = ""
+          for (const line of lines) {
+            if (line.startsWith("event:")) {
+              eventType = line.slice(6).trim()
+            } else if (line.startsWith("data:")) {
+              dataStr = line.slice(5).trim()
+            }
+          }
+          try {
+            const data = JSON.parse(dataStr)
+            if (eventType === "chunk" && data.text) {
+              fullText += data.text
+              updateBotMessage(fullText)
+            } else if (eventType === "done") {
+              doneReceived = true
+              // Ensure final content is set
+              if (fullText) updateBotMessage(fullText)
+            } else if (eventType === "error") {
+              throw new Error(data.message || "Stream error")
+            }
+            // start event is informational, ignore
+          } catch (e) {
+            // If JSON parse fails, treat as raw text chunk
+            if (eventType === "chunk") {
+              fullText += dataStr
+              updateBotMessage(fullText)
+            }
+          }
+        }
       }
 
-      setMessages((prev) => [...prev, botMsg])
-    } catch {
-      const errorMsg: Message = {
-        id: `error-${Date.now()}`,
-        role: "bot",
-        content:
-          "Unable to connect to the server. Please try again later or reach Devashish directly at bosedevashish7@gmail.com",
-        timestamp: new Date(),
+      // If no chunks received but stream completed, fallback to cached fullText or keep empty
+      if (!doneReceived && !fullText) {
+        throw new Error("No content streamed")
       }
-      setMessages((prev) => [...prev, errorMsg])
+      // Ensure final message is set (in case done didn't arrive but fullText exists)
+      if (fullText) updateBotMessage(fullText)
+    } catch (err: any) {
+      if (err.name === "AbortError") {
+        // Stream cancelled
+        updateBotMessage("Response cancelled.")
+      } else {
+        // Fallback to non-streaming /chat for backward compatibility
+        try {
+          const fallbackRes = await fetch(`${API_URL}/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: trimmed }),
+          })
+          if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`)
+          const data = await fallbackRes.json()
+          updateBotMessage(data.response || "I couldn't process that. Please try again.")
+        } catch {
+          updateBotMessage(
+            "Unable to connect to the server. Please try again later or reach Devashish directly at bosedevashish7@gmail.com"
+          )
+        }
+      }
     } finally {
       setIsLoading(false)
+      abortControllerRef.current = null
     }
   }
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort()
+    }
+  }, [])
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
