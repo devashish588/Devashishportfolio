@@ -10,6 +10,7 @@ import {
   PieChart,
   Wrench,
   BadgeCheck,
+  FlaskConical,
   ArrowUpRight,
   type LucideIcon,
 } from "lucide-react"
@@ -33,7 +34,7 @@ const categories: StackCategory[] = [
   {
     title: "AI & LLM Engineering",
     icon: Brain,
-    skills: ["Python", "LangChain", "LangGraph", "HuggingFace", "RLHF", "SFT", "RAG", "Vector DBs"],
+    skills: ["Python", "LangChain", "LangGraph", "RAG", "Embeddings", "Hybrid Retrieval (BM25, RRF)", "Reranking", "Vector Search", "HuggingFace"],
     gradient: "from-violet-500 to-purple-500",
     iconColor: "text-violet-600 dark:text-violet-400",
     bgColor: "bg-violet-50 dark:bg-violet-500/10",
@@ -42,7 +43,7 @@ const categories: StackCategory[] = [
   {
     title: "Frontend Engineering",
     icon: Layout,
-    skills: ["React", "Vite", "Tailwind CSS", "HTML5", "CSS3", "Bootstrap"],
+    skills: ["React", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "HTML5", "CSS3"],
     gradient: "from-blue-500 to-cyan-500",
     iconColor: "text-blue-600 dark:text-blue-400",
     bgColor: "bg-blue-50 dark:bg-blue-500/10",
@@ -51,7 +52,7 @@ const categories: StackCategory[] = [
   {
     title: "Backend Systems",
     icon: Server,
-    skills: ["Node.js", "FastAPI", "Flask", "Django", "Express.js", "REST APIs"],
+    skills: ["FastAPI", "Flask", "Django", "Node.js", "Express.js", "REST APIs", "SSE", "JWT", "Pydantic", "SQLAlchemy", "Prisma"],
     gradient: "from-emerald-500 to-green-500",
     iconColor: "text-emerald-600 dark:text-emerald-400",
     bgColor: "bg-emerald-50 dark:bg-emerald-500/10",
@@ -60,16 +61,16 @@ const categories: StackCategory[] = [
   {
     title: "Databases",
     icon: Database,
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "ChromaDB", "FAISS"],
+    skills: ["PostgreSQL", "SQLite", "MySQL", "MongoDB", "ChromaDB", "FAISS"],
     gradient: "from-amber-500 to-orange-500",
     iconColor: "text-amber-600 dark:text-amber-400",
     bgColor: "bg-amber-50 dark:bg-amber-500/10",
     borderColor: "border-amber-200 dark:border-amber-500/20",
   },
   {
-    title: "Data Engineering",
+    title: "Data & ML",
     icon: BarChart3,
-    skills: ["Pandas", "NumPy", "Scikit-Learn", "Hadoop", "Hive", "MapReduce"],
+    skills: ["Pandas", "NumPy", "Scikit-Learn", "OpenCV", "Tesseract OCR", "Hadoop", "Hive"],
     gradient: "from-rose-500 to-pink-500",
     iconColor: "text-rose-600 dark:text-rose-400",
     bgColor: "bg-rose-50 dark:bg-rose-500/10",
@@ -87,11 +88,20 @@ const categories: StackCategory[] = [
   {
     title: "DevOps & Tools",
     icon: Wrench,
-    skills: ["Git", "Docker", "Railway", "Vercel", "Netlify", "Jupyter"],
+    skills: ["Git", "Docker", "GitHub Actions", "Prometheus", "Railway", "Vercel", "Jupyter"],
     gradient: "from-indigo-500 to-blue-500",
     iconColor: "text-indigo-600 dark:text-indigo-400",
     bgColor: "bg-indigo-50 dark:bg-indigo-500/10",
     borderColor: "border-indigo-200 dark:border-indigo-500/20",
+  },
+  {
+    title: "LLM Evaluation & Testing",
+    icon: FlaskConical,
+    skills: ["RLHF", "SFT", "Prompt Engineering", "Hallucination Analysis", "Recall@k", "MRR", "NDCG", "pytest"],
+    gradient: "from-rose-500 to-pink-500",
+    iconColor: "text-rose-600 dark:text-rose-400",
+    bgColor: "bg-rose-50 dark:bg-rose-500/10",
+    borderColor: "border-rose-200 dark:border-rose-500/20",
   },
 ]
 
@@ -101,6 +111,7 @@ const allSkills = [
   "Node.js", "Express.js", "PostgreSQL", "MongoDB", "ChromaDB", "FAISS", "Docker", "Tailwind CSS",
   "Streamlit", "Flask", "Django", "Pandas", "NumPy", "Power BI", "RLHF",
   "SFT", "RAG", "REST APIs", "Scikit-Learn", "Git", "Prisma", "JWT",
+  "TypeScript", "SQLite", "SQLAlchemy", "BM25", "OpenCV", "Tesseract", "pytest", "GitHub Actions",
 ]
 
 interface Certification {
@@ -113,7 +124,6 @@ interface Certification {
 
 const certifications: Certification[] = [
   { name: "Oracle Agentic AI Foundations Associate", org: "Oracle University", date: "Jun 2026" },
-  { name: "AWS Cloud Practitioner Essentials", org: "AWS Skill Builder", date: "Jun 2026" },
   { name: "GitHub Foundations Certification", org: "GitHub Education", date: "Jun 2026" },
 ]
 
@@ -314,7 +324,7 @@ export default function Skills() {
           <h3 className="text-sm font-semibold font-outfit text-muted-foreground uppercase tracking-wider mb-6">
             Certifications
           </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             {certifications.map((cert, index) => (
               <motion.div
                 key={cert.name}

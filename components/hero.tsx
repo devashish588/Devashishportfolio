@@ -9,10 +9,10 @@ import { motion, AnimatePresence } from "framer-motion"
 // ============================================================
 
 const roles = [
-  "AI Engineer",
-  "Full Stack Developer",
-  "GenAI Systems Builder",
-  "Data Engineer",
+  "AI/LLM Engineer",
+  "Python Backend Developer",
+  "RAG & LLM Agents",
+  "LLM Evaluation",
 ]
 
 // ============================================================
@@ -200,8 +200,8 @@ export default function Hero() {
           className="hero-in text-lg md:text-xl text-muted-foreground font-inter max-w-3xl mx-auto leading-relaxed mb-10"
           style={{ animationDelay: "0.2s" }}
         >
-          Building production-ready GenAI systems, RAG pipelines, scalable
-          backends, and modern web applications.
+          Building Python backends for LLM apps — hybrid RAG, LangGraph
+          agents, OCR pipelines, and RLHF/SFT evaluation.
         </p>
 
         {/* Terminal Component */}
@@ -224,14 +224,14 @@ export default function Hero() {
                 <span className="text-foreground/80"> whoami</span>
               </div>
               <div className="text-indigo-600 dark:text-indigo-400">
-                → ai-engineer + full-stack-developer
+                → ai-llm-engineer + python-backend
               </div>
               <div>
                 <span className="text-emerald-600 dark:text-emerald-400">❯</span>
                 <span className="text-foreground/80"> cat focus.txt</span>
               </div>
               <div className="text-muted-foreground">
-                GenAI · RAG · LLMs · React · Node.js · FastAPI
+                RAG · LLM Agents · LLM Eval · FastAPI · Python
               </div>
             </div>
           </div>

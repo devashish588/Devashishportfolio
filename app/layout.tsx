@@ -26,15 +26,18 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Devashish Bose — AI Engineer & Full Stack Developer",
+  metadataBase: new URL("https://devashishportfolio-steel.vercel.app"),
+  alternates: { canonical: "/" },
+  title: "Devashish Bose — AI/LLM Engineer & Python Backend Developer",
   description:
-    "AI Engineer and Full Stack Developer building production-ready GenAI systems, RAG pipelines, scalable backends, and modern web applications. Experienced in RLHF, SFT, LangChain, React, Next.js, FastAPI, and PostgreSQL.",
-  keywords: "AI Engineer, Full Stack Developer, GenAI, RAG, LLM, RLHF, React, Next.js, FastAPI, LangChain, Python, Devashish Bose",
+    "AI/LLM Engineer building Python backends for LLM apps: hybrid RAG, LangGraph agents, OCR pipelines, concurrency-safe APIs, and RLHF/SFT evaluation. FastAPI, LangChain, PostgreSQL, React.",
+  keywords: "AI Engineer, LLM Engineer, Python Backend, RAG, Hybrid Retrieval, LLM Agents, LangGraph, LLM Evaluation, RLHF, FastAPI, LangChain, Devashish Bose",
   authors: [{ name: "Devashish Bose" }],
   openGraph: {
-    title: "Devashish Bose — AI Engineer & Full Stack Developer",
+    title: "Devashish Bose — AI/LLM Engineer & Python Backend Developer",
     description:
-      "Building production-ready GenAI systems, RAG pipelines, scalable backends, and modern web applications.",
+      "Python backends for LLM apps: hybrid RAG, LangGraph agents, OCR pipelines, and LLM evaluation.",
+    url: "/",
     type: "website",
     locale: "en_US",
   },

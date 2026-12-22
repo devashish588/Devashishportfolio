@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
-import { Brain, Code2, BarChart3 } from "lucide-react"
+import { Brain, Code2, BarChart3, HeartPulse, GraduationCap } from "lucide-react"
 
 // ============================================================
 // DATA
@@ -24,15 +24,48 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
+    company: "MedaVida",
+    role: "AI SDE Intern",
+    period: "Nov 2026 – Present",
+    type: "AI Software Engineering",
+    highlights: [
+      "Working on a healthcare platform (Django + React) with practice, supplier, credentialing and admin portals",
+      "Researched payment-gateway integration and authored the team briefing: US vs. India gateways, tokenized card handling, webhook confirmation, and a staged rollout plan",
+      "Resolving Jira tickets with Claude Code, with PRs moving through code review and QA on staging to production",
+    ],
+    technologies: ["Django", "React", "Python", "Payments", "Claude Code", "Jira"],
+    accentColor: "emerald",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    bgColor: "bg-emerald-50 dark:bg-emerald-500/10",
+    borderColor: "border-emerald-200 dark:border-emerald-500/20",
+    icon: HeartPulse,
+  },
+  {
+    company: "Praroh Foundation",
+    role: "AI Research and Implementation Intern",
+    period: "Nov 2026 – Present",
+    type: "AI Research",
+    highlights: [
+      "Working on Dear MiTaWa, an AI mentor helping Grades 9–12 and first-year students reason through their textbooks",
+      "On the AI/LLM Model & Training track: evaluating the prototype against its design principles — textbook-grounded answers, built-in safety, and guiding questions over direct answers",
+      "Defining student problem statements to steer model evaluation and training",
+    ],
+    technologies: ["LLM Evaluation", "AI Safety", "Prompt Engineering", "EdTech"],
+    accentColor: "amber",
+    iconColor: "text-amber-600 dark:text-amber-400",
+    bgColor: "bg-amber-50 dark:bg-amber-500/10",
+    borderColor: "border-amber-200 dark:border-amber-500/20",
+    icon: GraduationCap,
+  },
+  {
     company: "Ethara AI",
-    role: "LLM Post-Training Intern",
-    period: "Mar 2026 – May 2026",
+    role: "LLM Post-Trainer Intern",
+    period: "Feb 2026 – Jun 2026",
     type: "AI Engineering",
     highlights: [
-      "Evaluated 100+ LLM prompts daily across RLHF and SFT pipelines",
-      "Diagnosed recurring failure modes in instruction-following, hallucination, and constraint adherence",
-      "Insights directly shaped dataset curation priorities for model improvement",
-      "Contributed to model quality optimization achieving measurable improvements in output coherence",
+      "Evaluated 100+ LLM outputs daily for RLHF and SFT, flagging hallucinations and instruction-following failures",
+      "Wrote and refined prompts and annotated model responses to build post-training data",
+      "Diagnosed recurring failure modes whose patterns shaped dataset curation priorities",
     ],
     technologies: ["RLHF", "SFT", "LLMs", "Prompt Engineering", "AI Evaluation"],
     accentColor: "violet",
@@ -62,7 +95,7 @@ const experiences: Experience[] = [
   {
     company: "Elevate Labs",
     role: "Data Analyst Intern",
-    period: "Jun 2025 – Jul 2025",
+    period: "Jul 2025 – Oct 2025",
     type: "Data Analytics",
     highlights: [
       "Processed large-scale datasets with Python (Pandas, NumPy) to extract actionable business insights",

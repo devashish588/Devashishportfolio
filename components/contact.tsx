@@ -146,7 +146,7 @@ export default function Contact() {
             Extraordinary
           </h2>
           <p className="text-lg text-muted-foreground font-inter max-w-2xl mx-auto leading-relaxed">
-            Whether you&apos;re looking for an AI engineer, a full-stack developer,
+            Whether you&apos;re looking for an AI/LLM engineer, a Python backend developer,
             or just want to discuss technology — I&apos;d love to hear from you.
           </p>
         </motion.div>
@@ -166,7 +166,7 @@ export default function Contact() {
 
             {[
               { icon: Mail, label: "Email", value: "bosedevashish7@gmail.com", href: "mailto:bosedevashish7@gmail.com", color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-500/10", border: "border-blue-200 dark:border-blue-500/20" },
-              { icon: Phone, label: "Phone", value: "+91-910264397", href: "tel:+91-910264397", color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10", border: "border-emerald-200 dark:border-emerald-500/20" },
+              { icon: Phone, label: "Phone", value: "+91 91092 64397", href: "tel:+919109264397", color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10", border: "border-emerald-200 dark:border-emerald-500/20" },
               { icon: Linkedin, label: "LinkedIn", value: "Devashish Bose", href: "https://linkedin.com/in/devashish-bose-bb044223a", color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-500/10", border: "border-violet-200 dark:border-violet-500/20" },
               { icon: Github, label: "GitHub", value: "devashish588", href: "https://github.com/devashish588", color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-500/10", border: "border-amber-200 dark:border-amber-500/20" },
             ].map((item) => (
@@ -193,7 +193,7 @@ export default function Contact() {
               </div>
               <div>
                 <span className="text-xs text-muted-foreground font-outfit block">Location</span>
-                <span className="text-sm font-outfit font-medium text-foreground">Gwalior, MP, India</span>
+                <span className="text-sm font-outfit font-medium text-foreground">India (Remote)</span>
               </div>
             </div>
           </motion.div>

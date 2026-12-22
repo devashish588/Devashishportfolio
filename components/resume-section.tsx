@@ -10,8 +10,8 @@ import { motion, useInView } from "framer-motion"
 const quickHighlights = [
   {
     icon: Briefcase,
-    label: "3 Internships",
-    detail: "AI, Full Stack, Analytics",
+    label: "5 Internships",
+    detail: "AI, Research, Full Stack, Analytics",
     color: "text-blue-600 dark:text-blue-400",
     bg: "bg-blue-50 dark:bg-blue-500/10",
     border: "border-blue-200 dark:border-blue-500/20",
@@ -19,22 +19,22 @@ const quickHighlights = [
   {
     icon: GraduationCap,
     label: "B.Tech in IoT",
-    detail: "MITS, RGPV Gwalior",
+    detail: "MITS Gwalior · CGPA 7.44",
     color: "text-violet-600 dark:text-violet-400",
     bg: "bg-violet-50 dark:bg-violet-500/10",
     border: "border-violet-200 dark:border-violet-500/20",
   },
   {
     icon: Award,
-    label: "3 Certifications",
-    detail: "Oracle AI, AWS, GitHub",
+    label: "2 Certifications",
+    detail: "Oracle AI, GitHub",
     color: "text-amber-600 dark:text-amber-400",
     bg: "bg-amber-50 dark:bg-amber-500/10",
     border: "border-amber-200 dark:border-amber-500/20",
   },
   {
     icon: FileText,
-    label: "12+ Projects",
+    label: "15+ Projects",
     detail: "AI, Full Stack, Data Science",
     color: "text-emerald-600 dark:text-emerald-400",
     bg: "bg-emerald-50 dark:bg-emerald-500/10",
