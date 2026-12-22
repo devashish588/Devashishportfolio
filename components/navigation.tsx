@@ -30,7 +30,6 @@ export default function Navigation({ currentSection, setCurrentSection }: Naviga
     if (element) {
       setCurrentSection(sectionId)
       element.scrollIntoView({ behavior: "smooth" })
-      element.focus()
       setIsMobileOpen(false)
     }
   }
@@ -47,19 +46,26 @@ export default function Navigation({ currentSection, setCurrentSection }: Naviga
   // Active section detection
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map((item) => document.getElementById(item.id))
-      const scrollPosition = window.scrollY + 200
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i]
-        if (section && section.offsetTop <= scrollPosition) {
+      // At the very bottom, the last section is active even if it's short
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        setCurrentSection(navItems[navItems.length - 1].id)
+        return
+      }
+      // Otherwise, the active section is the last one whose top has passed
+      // a line ~35% down the viewport
+      const line = window.innerHeight * 0.35
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navItems[i].id)
+        if (section && section.getBoundingClientRect().top <= line) {
           setCurrentSection(navItems[i].id)
-          break
+          return
         }
       }
+      setCurrentSection(navItems[0].id)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [setCurrentSection])
 

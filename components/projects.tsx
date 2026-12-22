@@ -36,22 +36,6 @@ const fadeInUp = {
   },
 }
 
-const staggerContainer = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08 },
-  },
-}
-
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
-  },
-}
-
 // ============================================================
 // DATA
 // ============================================================
@@ -400,7 +384,7 @@ function SpotlightCard() {
               Currently Building
             </span>
             <span className="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-jetbrains-mono">
-              2024 — Present
+              Jan 2026 — Present
             </span>
           </div>
 
@@ -421,16 +405,13 @@ function SpotlightCard() {
           </div>
 
           {/* Feature Grid */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10"
-          >
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
             {spotlightProject.features.map((feature, i) => (
               <motion.div
                 key={i}
-                variants={scaleIn}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ delay: 0.2 + i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="group p-4 rounded-xl bg-muted/40 dark:bg-muted/20 border border-border hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all duration-300 hover:shadow-md dark:hover:shadow-none"
               >
                 <feature.icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400 mb-2 group-hover:scale-110 transition-transform" />
@@ -442,7 +423,7 @@ function SpotlightCard() {
                 </p>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Roadmap */}
           <div className="mb-10">

@@ -9,6 +9,8 @@ import {
   BarChart3,
   PieChart,
   Wrench,
+  BadgeCheck,
+  ArrowUpRight,
   type LucideIcon,
 } from "lucide-react"
 import { motion, useInView } from "framer-motion"
@@ -101,7 +103,15 @@ const allSkills = [
   "SFT", "RAG", "REST APIs", "Scikit-Learn", "Git", "Prisma", "JWT",
 ]
 
-const certifications = [
+interface Certification {
+  name: string
+  org: string
+  date: string
+  /** Public credential / verification URL. The "Verify" link shows only when set. */
+  url?: string
+}
+
+const certifications: Certification[] = [
   { name: "Oracle Agentic AI Foundations Associate", org: "Oracle University", date: "Jun 2026" },
   { name: "AWS Cloud Practitioner Essentials", org: "AWS Skill Builder", date: "Jun 2026" },
   { name: "GitHub Foundations Certification", org: "GitHub Education", date: "Jun 2026" },
@@ -304,27 +314,43 @@ export default function Skills() {
           <h3 className="text-sm font-semibold font-outfit text-muted-foreground uppercase tracking-wider mb-6">
             Certifications
           </h3>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {certifications.map((cert, index) => (
               <motion.div
                 key={cert.name}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                className="flex items-start gap-4 p-5 rounded-xl bg-muted/10 border border-border/30 hover:border-aura-indigo/20 transition-all duration-300"
+                className="flex flex-col gap-4 p-5 rounded-xl bg-card border border-border/60 hover:border-aura-indigo/30 transition-colors duration-300"
               >
-                <div className="w-3 h-3 rounded-full bg-gradient-to-r from-aura-indigo to-dill-green mt-1 flex-shrink-0" />
-                <div>
-                  <h4 className="text-foreground font-semibold font-outfit text-sm">
-                    {cert.name}
-                  </h4>
-                  <p className="text-aura-indigo text-xs font-medium mt-0.5">
-                    {cert.org}
-                  </p>
-                  <p className="text-muted-foreground text-xs font-jetbrains-mono mt-0.5">
-                    {cert.date}
-                  </p>
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-aura-indigo/10 border border-aura-indigo/20 flex items-center justify-center flex-shrink-0">
+                    <BadgeCheck className="w-5 h-5 text-aura-indigo" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-foreground font-semibold font-outfit text-sm leading-snug">
+                      {cert.name}
+                    </h4>
+                    <p className="text-muted-foreground text-xs font-medium mt-1">
+                      {cert.org}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-auto flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground font-jetbrains-mono">Issued {cert.date}</span>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-aura-indigo hover:underline"
+                      aria-label={`Verify ${cert.name}`}
+                    >
+                      Verify
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}
