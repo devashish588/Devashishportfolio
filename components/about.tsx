@@ -95,7 +95,7 @@ export default function About() {
               />
               <Image
                 src="/images/devashish-profile.jpg"
-                alt="Devashish Bose — AI Engineer and Full Stack Developer"
+                alt="Devashish Bose — AI/LLM Engineer"
                 width={400}
                 height={400}
                 className="relative z-10 rounded-2xl border border-border/30 object-cover w-full shadow-2xl"
@@ -113,20 +113,20 @@ export default function About() {
             className="lg:col-span-3 space-y-6"
           >
             <h3 className="text-2xl md:text-3xl font-bold font-outfit text-foreground tracking-tight">
-              AI Engineer & Full Stack Developer
+              AI/LLM Engineer & Python Backend Developer
             </h3>
 
             <div className="space-y-4 text-muted-foreground font-inter leading-relaxed">
               <p className="text-base md:text-lg">
-                I&apos;m a B.Tech student in Internet of Things at Madhav Institute
-                of Technology and Science (MITS, Gwalior), who pivoted from
-                hardware systems into{" "}
+                I&apos;m an AI/LLM engineer finishing a B.Tech in Internet of
+                Things at Madhav Institute of Technology and Science (MITS,
+                Gwalior, 2026), currently an{" "}
                 <span className="text-foreground font-medium">
-                  AI engineering and full-stack development
+                  AI SDE Intern at MedaVida
                 </span>
-                . I build end-to-end, from role-based platforms and RAG pipelines
-                to autonomous multi-agent systems, with a consistent focus on
-                measurable, production-ready results.
+                . I build Python backends for LLM apps — hybrid RAG, LangGraph
+                agents, OCR pipelines, and concurrency-safe APIs — with a
+                consistent focus on measurable, production-ready results.
               </p>
 
               <p>
@@ -134,10 +134,10 @@ export default function About() {
                 <span className="text-aura-indigo font-medium">
                   LLM post-training (RLHF, SFT)
                 </span>
-                , RAG pipelines, full-stack platforms, and data analytics systems.
-                I&apos;ve processed 500K+ transactions, built semantic search with
-                sub-200ms latency, and shipped production applications handling
-                real user traffic.
+                , retrieval evaluation, and full-stack platforms. I&apos;ve lifted
+                RAG Recall@1 from 0.78 to 0.90 with hybrid retrieval and
+                reranking, built agent pipelines backed by 1,000+ tests, and
+                shipped production applications handling real user traffic.
               </p>
 
               <p>
@@ -168,10 +168,10 @@ export default function About() {
                 bosedevashish7@gmail.com
               </a>
               <a
-                href="tel:+91-910264397"
+                href="tel:+919109264397"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-muted/20 border border-border/30 text-sm font-outfit text-muted-foreground hover:text-aura-indigo hover:border-aura-indigo/30 transition-all duration-300"
               >
-                +91-910264397
+                +91 91092 64397
               </a>
             </div>
 
@@ -188,7 +188,7 @@ export default function About() {
                   MITS, RGPV Gwalior
                 </span>
                 <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-1 block">
-                  CGPA: 7.5
+                  CGPA: 7.44 · recent 8.4
                 </span>
               </div>
               <div className="p-4 rounded-xl bg-white dark:bg-card border border-border/50 shadow-sm">
@@ -196,10 +196,10 @@ export default function About() {
                   Location
                 </span>
                 <span className="text-sm font-outfit font-bold text-foreground block">
-                  Gwalior, India
+                  India (Remote)
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  Open to remote
+                  Based in Gwalior, MP
                 </span>
               </div>
             </div>

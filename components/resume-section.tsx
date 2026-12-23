@@ -1,14 +1,17 @@
 "use client"
 
 import { useRef } from "react"
-import { Download, FileText, Briefcase, GraduationCap, Award } from "lucide-react"
+import { Download, FileText, Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react"
+
+const RESUME_URL = "/Resume_latest.pdf"
+const RESUME_FILENAME = "Devashish_Bose_Resume.pdf"
 import { motion, useInView } from "framer-motion"
 
 const quickHighlights = [
   {
     icon: Briefcase,
-    label: "3 Internships",
-    detail: "AI, Full Stack, Analytics",
+    label: "5 Internships",
+    detail: "AI, Research, Full Stack, Analytics",
     color: "text-blue-600 dark:text-blue-400",
     bg: "bg-blue-50 dark:bg-blue-500/10",
     border: "border-blue-200 dark:border-blue-500/20",
@@ -16,22 +19,22 @@ const quickHighlights = [
   {
     icon: GraduationCap,
     label: "B.Tech in IoT",
-    detail: "MITS, RGPV Gwalior",
+    detail: "MITS Gwalior · CGPA 7.44",
     color: "text-violet-600 dark:text-violet-400",
     bg: "bg-violet-50 dark:bg-violet-500/10",
     border: "border-violet-200 dark:border-violet-500/20",
   },
   {
     icon: Award,
-    label: "3 Certifications",
-    detail: "Oracle AI, AWS, GitHub",
+    label: "2 Certifications",
+    detail: "Oracle AI, GitHub",
     color: "text-amber-600 dark:text-amber-400",
     bg: "bg-amber-50 dark:bg-amber-500/10",
     border: "border-amber-200 dark:border-amber-500/20",
   },
   {
     icon: FileText,
-    label: "12+ Projects",
+    label: "15+ Projects",
     detail: "AI, Full Stack, Data Science",
     color: "text-emerald-600 dark:text-emerald-400",
     bg: "bg-emerald-50 dark:bg-emerald-500/10",
@@ -61,7 +64,7 @@ export default function ResumeSection() {
             Resume
           </h2>
           <p className="text-lg text-muted-foreground font-inter max-w-xl mx-auto leading-relaxed">
-            A quick snapshot of my experience, education, and skills — or download the full PDF.
+            A quick snapshot — preview the full resume below, open it in a new tab, or download the PDF.
           </p>
         </motion.div>
 
@@ -95,46 +98,35 @@ export default function ResumeSection() {
             ))}
           </div>
 
-          {/* Key Skills Summary */}
-          <div className="mb-8">
-            <h3 className="text-xs font-semibold font-outfit text-muted-foreground uppercase tracking-wider mb-4">
-              Core Technologies
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "Python", "React", "Vite", "FastAPI", "LangChain", "LangGraph",
-                "PostgreSQL", "Node.js", "Express.js", "Tailwind CSS", "Docker",
-              ].map((skill) => (
-                <span
-                  key={skill}
-                  className="px-3 py-1.5 text-xs font-medium font-outfit rounded-full bg-aura-indigo/10 text-aura-indigo border border-aura-indigo/20"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+          {/* Inline preview (desktop/tablet — mobile browsers render embedded PDFs poorly) */}
+          <div className="hidden md:block mb-8 rounded-xl overflow-hidden border border-border/40 bg-muted/10">
+            <iframe
+              src={`${RESUME_URL}#view=FitH&toolbar=0`}
+              title="Devashish Bose resume preview"
+              className="w-full h-[640px]"
+              loading="lazy"
+            />
           </div>
 
-          {/* Download CTA */}
-          <div className="text-center">
-            <p className="text-sm text-muted-foreground font-inter mb-4">
-              Want the complete picture? Download my detailed resume.
-            </p>
-            <button
-              onClick={(e) => {
-                e.preventDefault()
-                const link = document.createElement("a")
-                link.href = "/Resume_latest.pdf"
-                link.download = "Devashish_Bose_Resume.pdf"
-                document.body.appendChild(link)
-                link.click()
-                document.body.removeChild(link)
-              }}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-all duration-300 hover:scale-105 text-sm"
+          {/* Actions */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={RESUME_URL}
+              download={RESUME_FILENAME}
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-all duration-300 text-sm"
             >
-              <Download size={18} />
-              Download Resume (PDF)
-            </button>
+              <Download size={18} aria-hidden="true" />
+              Download PDF
+            </a>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 border border-border/60 text-foreground font-outfit font-bold rounded-xl hover:border-aura-indigo/50 hover:bg-aura-indigo/5 transition-all duration-300 text-sm"
+            >
+              <ExternalLink size={18} aria-hidden="true" />
+              Open in new tab
+            </a>
           </div>
         </motion.div>
       </div>

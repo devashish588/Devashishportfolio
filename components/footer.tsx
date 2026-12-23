@@ -40,7 +40,7 @@ export default function Footer() {
               DB
             </span>
             <p className="text-sm text-muted-foreground font-inter mt-2 max-w-xs leading-relaxed">
-              AI Engineer & Full Stack Developer building production-grade
+              AI/LLM Engineer & Python Backend Developer building production-grade
               systems.
             </p>
           </div>

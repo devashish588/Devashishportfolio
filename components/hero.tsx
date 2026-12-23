@@ -9,10 +9,10 @@ import { motion, AnimatePresence } from "framer-motion"
 // ============================================================
 
 const roles = [
-  "AI Engineer",
-  "Full Stack Developer",
-  "GenAI Systems Builder",
-  "Data Engineer",
+  "AI/LLM Engineer",
+  "Python Backend Developer",
+  "RAG & LLM Agents",
+  "LLM Evaluation",
 ]
 
 // ============================================================
@@ -109,12 +109,6 @@ function MagneticLink({
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
   // Role cycling
   useEffect(() => {
     const interval = setInterval(() => {
@@ -123,12 +117,8 @@ export default function Hero() {
     return () => clearInterval(interval)
   }, [])
 
-  const scrollToProjects = () => {
-    const el = document.getElementById("about")
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" })
-      el.focus()
-    }
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
   }
 
   return (
@@ -158,13 +148,20 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="text-center z-10 max-w-5xl mx-auto px-6 pt-10">
+      <div className="text-center z-10 max-w-5xl mx-auto px-6 pt-24 pb-10">
+        {/* Availability */}
+        <div
+          className="hero-in mb-6"
+        >
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-medium font-outfit">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 status-pulse" />
+            Available for opportunities
+          </span>
+        </div>
+
         {/* Name */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mb-6"
+        <div
+          className="hero-in mb-6"
         >
           <h1
             id="hero-heading"
@@ -177,14 +174,12 @@ export default function Hero() {
               BOSE
             </span>
           </h1>
-        </motion.div>
+        </div>
 
         {/* Role Switcher */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={mounted ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="h-10 mb-8 flex items-center justify-center"
+        <div
+          className="hero-in h-10 mb-8 flex items-center justify-center"
+          style={{ animationDelay: "0.15s" }}
         >
           <AnimatePresence mode="wait">
             <motion.span
@@ -198,25 +193,21 @@ export default function Hero() {
               {roles[roleIndex]}
             </motion.span>
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 1.0 }}
-          className="text-lg md:text-xl text-muted-foreground font-inter max-w-3xl mx-auto leading-relaxed mb-10"
+        <p
+          className="hero-in text-lg md:text-xl text-muted-foreground font-inter max-w-3xl mx-auto leading-relaxed mb-10"
+          style={{ animationDelay: "0.2s" }}
         >
-          Building production-ready GenAI systems, RAG pipelines, scalable
-          backends, and modern web applications.
-        </motion.p>
+          Building Python backends for LLM apps — hybrid RAG, LangGraph
+          agents, OCR pipelines, and RLHF/SFT evaluation.
+        </p>
 
         {/* Terminal Component */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          className="max-w-md mx-auto mb-12"
+        <div
+          className="hero-in max-w-md mx-auto mb-12"
+          style={{ animationDelay: "0.25s" }}
         >
           <div className="font-jetbrains-mono text-sm bg-card border border-border rounded-xl p-4 text-left shadow-sm">
             <div className="flex items-center gap-1.5 mb-3">
@@ -233,59 +224,48 @@ export default function Hero() {
                 <span className="text-foreground/80"> whoami</span>
               </div>
               <div className="text-indigo-600 dark:text-indigo-400">
-                → ai-engineer + full-stack-developer
+                → ai-llm-engineer + python-backend
               </div>
               <div>
                 <span className="text-emerald-600 dark:text-emerald-400">❯</span>
                 <span className="text-foreground/80"> cat focus.txt</span>
               </div>
               <div className="text-muted-foreground">
-                GenAI · RAG · LLMs · React · Node.js · FastAPI
+                RAG · LLM Agents · LLM Eval · FastAPI · Python
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 1.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+        <div
+          className="hero-in flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+          style={{ animationDelay: "0.3s" }}
         >
           <MagneticButton
-            onClick={scrollToProjects}
+            onClick={() => scrollToSection("projects")}
             className="px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-outfit font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30 transition-shadow duration-300 text-sm"
             aria-label="View my work"
           >
             View My Work
           </MagneticButton>
 
-          <MagneticButton
-            onClick={(e) => {
-              e.preventDefault()
-              const link = document.createElement("a")
-              link.href = "/Resume_latest.pdf"
-              link.download = "Devashish_Bose_Resume.pdf"
-              document.body.appendChild(link)
-              link.click()
-              document.body.removeChild(link)
-            }}
+          <MagneticLink
+            href="/Resume_latest.pdf"
+            download="Devashish_Bose_Resume.pdf"
             className="flex items-center gap-2 px-8 py-3.5 border border-border/50 text-foreground font-outfit font-bold rounded-xl hover:border-aura-indigo/50 hover:bg-aura-indigo/5 transition-all duration-300 text-sm"
             aria-label="Download resume as PDF"
           >
             <Download size={16} />
             Download Resume
-          </MagneticButton>
-        </motion.div>
+          </MagneticLink>
+        </div>
 
         {/* Social Links */}
-        <motion.nav
-          initial={{ opacity: 0 }}
-          animate={mounted ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 1.6 }}
+        <nav
           aria-label="Social media links"
-          className="flex items-center justify-center gap-3 mb-16"
+          className="hero-in flex items-center justify-center gap-3 mb-16"
+          style={{ animationDelay: "0.35s" }}
         >
           <MagneticLink
             href="https://github.com/devashish588"
@@ -312,15 +292,13 @@ export default function Hero() {
           >
             <Mail size={20} className="text-muted-foreground" />
           </MagneticLink>
-        </motion.nav>
+        </nav>
 
         {/* Scroll Indicator */}
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={mounted ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 1.8 }}
-          onClick={scrollToProjects}
-          className="mx-auto block"
+        <button
+          onClick={() => scrollToSection("about")}
+          className="hero-in mx-auto block"
+          style={{ animationDelay: "0.6s" }}
           aria-label="Scroll to About section"
         >
           <motion.div
@@ -332,7 +310,7 @@ export default function Hero() {
               className="text-muted-foreground/50 hover:text-aura-indigo transition-colors"
             />
           </motion.div>
-        </motion.button>
+        </button>
       </div>
     </section>
   )
