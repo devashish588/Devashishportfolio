@@ -106,7 +106,7 @@ export default function Chatbot() {
   }, [])
 
   useEffect(() => {
-    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches && !document.documentElement.classList.contains("fm")
+    const rm = false // motion always plays (see engine.tsx)
     const t1 = setTimeout(wake, 1500)
     const t2 = setTimeout(() => setFab(true), rm ? 0 : 900)
     const t3 = setTimeout(() => !openRef.current && setTease(true), rm ? 400 : 2800)
@@ -134,7 +134,7 @@ export default function Chatbot() {
   const typeOut = (parts: Part[]) => {
     const id = add({ role: "a", parts, shown: 0, done: false })
     const total = partsLen(parts)
-    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const rm = false
     let n = 0
     const tick = () => {
       n = Math.min(total, n + 2 + Math.floor(Math.random() * 3))

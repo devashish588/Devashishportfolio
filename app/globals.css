@@ -381,7 +381,7 @@ footer{border-top:2px solid var(--ink);padding-bottom:96px;overflow:hidden}
 #tease b{display:block;font:500 11.5px var(--d);text-transform:uppercase;margin-bottom:4px}
 #tease::after{content:"";position:absolute;right:34px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--dk);border-bottom:2px solid var(--dk);transform:rotate(45deg)}
 #tease button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;color:var(--dk);font-size:18px;cursor:pointer}
-@media(max-width:620px){#cb{right:14px;bottom:14px;height:50px;padding:0 14px 0 6px}#tease{right:14px;bottom:80px}#cp{right:14px;bottom:76px;width:calc(100vw - 28px)}#rmb{bottom:78px;left:14px}}
+@media(max-width:620px){#cb{right:14px;bottom:14px;height:50px;padding:0 14px 0 6px}#tease{right:14px;bottom:80px}#cp{right:14px;bottom:76px;width:calc(100vw - 28px)}}
 #cb i{width:36px;height:36px;background:var(--sky);border:2px solid var(--dk);display:grid;place-items:center;font-style:normal}
 #cb i svg{width:18px}
 #cp{position:fixed;right:20px;bottom:90px;z-index:70;width:min(380px,calc(100vw - 40px));height:min(540px,calc(100svh - 140px));border:2px solid var(--dk);background:#fff;color:var(--dk);box-shadow:-8px 8px 0 var(--dk);display:flex;flex-direction:column;overflow:hidden;transform-origin:100% 100%;transform:scale(.9) translateY(20px);opacity:0;pointer-events:none;transition:transform .4s var(--spring),opacity .25s}
@@ -404,28 +404,7 @@ footer{border-top:2px solid var(--ink);padding-bottom:96px;overflow:hidden}
 #cf input{flex:1;padding:11px 12px}
 #cf button{width:48px;border:2px solid var(--dk);background:var(--sky);color:var(--dk);cursor:pointer;font-size:18px}
 .note{font-size:12.5px;color:#5f5b57;padding:0 14px 8px}
-#rmb{position:fixed;left:20px;bottom:20px;z-index:70;display:none;align-items:center;gap:12px;padding:10px 10px 10px 14px;border:2px solid var(--dk);background:#fff;color:var(--dk);font-size:14px;max-width:calc(100vw - 40px);box-shadow:-5px 5px 0 var(--dk)}
-#rmb button{font:500 12.5px var(--d);text-transform:uppercase;min-height:40px;padding:0 12px;border:2px solid var(--dk);background:var(--yel);color:var(--dk);cursor:pointer;flex:none}
 
-@media(prefers-reduced-motion:reduce){
-:root:not(.fm) #rmb{display:flex}
-:root:not(.fm) *,:root:not(.fm) *::before,:root:not(.fm) *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}
-:root:not(.fm) #name .ch{transform:none}
-:root:not(.fm) .roll span.on{transform:none}
-:root:not(.fm) .rv,:root:not(.fm) .fade{opacity:1;transform:none}
-:root:not(.fm) .pin{height:auto}
-:root:not(.fm) .pin .stick{position:static;height:auto;padding:80px 0;display:block}
-:root:not(.fm) .pin .win,:root:not(.fm) .ticks{display:none}
-:root:not(.fm) .st{grid-area:auto;opacity:1;transform:none;margin-bottom:36px}
-:root:not(.fm) .bin span{opacity:1;transform:none}
-:root:not(.fm) #mnav a,:root:not(.fm) #mnav .mcopy{opacity:1;transform:none}
-:root:not(.fm) .job{position:static}
-:root:not(.fm) .jin{transform:none}
-:root:not(.fm) .jin::after{display:none}
-:root:not(.fm) .bin .sk{opacity:1;transform:none}
-:root:not(.fm) #drawer .db>*{opacity:1;transform:none}
-:root:not(.fm) #cur{display:none}
-}
 
 /* live-site additions */
 .skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--yel);color:var(--dk);border:2px solid var(--dk);padding:12px 16px;font:500 13px var(--d);text-transform:uppercase;text-decoration:none;transition:top .2s}
