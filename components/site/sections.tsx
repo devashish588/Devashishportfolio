@@ -222,7 +222,7 @@ export function Projects() {
                   <p>{p.desc}</p>
                   <ul className="tg">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
                   <div className="lk">
-                    {p.github ? <a href={p.github} {...ext}>Code ↗</a> : <span>Private repo</span>}
+                    {p.github ? <a href={p.github} {...ext}>Code ↗</a> : <span>Code on request</span>}
                     {p.live && <a href={p.live} {...ext}>Live ↗</a>}
                     {DETAIL[k] && <button type="button" className="more" data-k={k} aria-haspopup="dialog">Read more →</button>}
                   </div>
