@@ -18,7 +18,9 @@ export default function SiteEngine() {
     const $ = (s: string) => document.querySelector(s) as any
     const $$ = (s: string) => [...document.querySelectorAll(s)] as any[]
     const root = document.documentElement
-    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("fm")
+    // Motion always plays, whatever the device's reduce-motion setting (owner's choice).
+    // Flip RM to read matchMedia("(prefers-reduced-motion: reduce)") to bring the calm mode back.
+    const RM = false
     const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
     const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
 
@@ -68,11 +70,6 @@ export default function SiteEngine() {
         root.style.setProperty("--vy", r.top + r.height / 2 + "px")
         d.startViewTransition(apply)
       } else apply()
-    })
-    on($("#fmb"), "click", () => {
-      try { sessionStorage.setItem("fm", "1") } catch {}
-      location.hash = "motion"
-      location.reload()
     })
 
     /* hero name + role roll */
@@ -496,10 +493,6 @@ export default function SiteEngine() {
       <div id="cur" aria-hidden="true"><span /></div>
       <div id="dback" />
       <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true" />
-      <div id="rmb" role="region" aria-label="Motion notice">
-        <span>Your device asks for reduced motion, so the effects are paused.</span>
-        <button id="fmb" type="button">Play motion</button>
-      </div>
     </>
   )
 }

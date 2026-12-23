@@ -62,9 +62,8 @@ export const viewport: Viewport = {
   ],
 }
 
-// Runs before first paint: restores the saved theme (no flash) and the
-// "play motion anyway" choice for visitors whose device asks for reduced motion.
-const BOOT = `try{var d=document.documentElement;if(location.hash==="#motion"||sessionStorage.getItem("fm"))d.classList.add("fm");var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}`
+// Runs before first paint: restores the saved theme (no flash).
+const BOOT = `try{var d=document.documentElement;var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
