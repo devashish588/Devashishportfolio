@@ -455,3 +455,11 @@ main:focus{outline:none}
 .nf h1{font:500 clamp(26px,4vw,40px)/1.15 var(--d);text-transform:uppercase}
 .nf-copy{font-size:18px;line-height:1.6;max-width:52ch}
 .nf-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+
+/* chat: give answers the room once the conversation starts */
+#cp{height:min(620px,calc(100svh - 120px))}
+#cp.chatting .note{display:none}
+#cp.chatting .sugs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 14px;border-top:1.5px solid var(--dk)}
+#cp.chatting .sugs::-webkit-scrollbar{display:none}
+#cp.chatting .sugs button{flex:none;min-height:30px;padding:5px 9px;font-size:10.5px}
+@media(max-width:620px){#cp{height:calc(100svh - 96px)}}

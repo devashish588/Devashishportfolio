@@ -158,11 +158,32 @@ export default function Chatbot() {
     return () => clearTimeout(t)
   }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // keep the newest message in view
+  // Follow a new answer only until the question that started it reaches the top of the
+  // log, so a long reply is read from its first line instead of being scrolled past.
+  // Stops following as soon as the visitor scrolls the log themselves.
+  const autoTop = useRef<number | null>(null)
+  const lastQ = useRef(0)
   useEffect(() => {
     const el = logRef.current
-    if (el) el.scrollTop = el.scrollHeight
+    if (!el) return
+    const qs = el.querySelectorAll<HTMLElement>(".msg.u")
+    const q = qs[qs.length - 1]
+    const qCount = qs.length
+    if (qCount !== lastQ.current) {
+      lastQ.current = qCount
+      autoTop.current = el.scrollTop // new question: start following again
+    }
+    if (autoTop.current === null || Math.abs(el.scrollTop - autoTop.current) > 4) {
+      autoTop.current = null // visitor scrolled: leave the log where they put it
+      return
+    }
+    const bottom = el.scrollHeight - el.clientHeight
+    const qTop = q ? el.scrollTop + q.getBoundingClientRect().top - el.getBoundingClientRect().top - 8 : bottom
+    el.scrollTop = Math.max(0, Math.min(bottom, qTop))
+    autoTop.current = el.scrollTop
   }, [msgs])
+
+  const chatting = msgs.some((m) => m.role === "u")
 
   const ask = async (raw: string) => {
     if (busy) return false
@@ -269,11 +290,11 @@ export default function Chatbot() {
         </i>
         Ask about me
       </button>
-      <div id="cp" role="dialog" aria-label="Chat with Devashish's assistant" className={open ? "open" : undefined} aria-hidden={!open}>
+      <div id="cp" role="dialog" aria-label="Chat with Devashish's assistant" className={[open && "open", chatting && "chatting"].filter(Boolean).join(" ") || undefined} aria-hidden={!open}>
         <header>
           <div>
             <b>Devashish&apos;s assistant</b>
-            <span className={`st-${status}`} aria-live="polite">● {STATUS_LABEL[status]} · guarded</span>
+            <span className={`st-${status}`} aria-live="polite" title="On-topic only, no personal details or secrets, can't be told to change its rules">● {STATUS_LABEL[status]} · guarded</span>
           </div>
           <button id="cx" type="button" aria-label="Close chatbot" onClick={() => setOpen(false)}>×</button>
         </header>
