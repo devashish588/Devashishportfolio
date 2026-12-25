@@ -11,7 +11,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;line-height:1.08;text-transform:uppercase;letter-spacing:-.01em}
 h2{font-size:clamp(30px,4.4vw,56px)}
 p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.wrap{max-width:1760px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 ::selection{background:var(--yel);color:var(--dk)}
 
